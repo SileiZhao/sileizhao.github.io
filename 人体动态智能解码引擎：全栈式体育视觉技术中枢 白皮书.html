@@ -1,0 +1,2070 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-width: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; position: relative; }
+#write svg h1, #write svg h2, #write svg h3, #write svg h4, #write svg h5, #write svg h6, #write svg p { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignObject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-linenumber { -webkit-user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: medium; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: medium; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.428571rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-theme_css">:root {
+
+    /********************************* Text alignment 文本对齐方式 *************************************
+     **************************************************************************************************
+     * - left:         Align Left         左对齐 
+     * - right:        Align right        右对齐
+     * - center:       Align center       居中对齐
+     * - justify:      Align justify      两端对齐
+     * - justify-all:  Align justify-all  全部两端对齐
+     * - start:        Align start        行首对齐
+     * - end:          Align end          行尾对齐
+     **************************************************************************************************/
+    --text-align: justify;
+
+    /************************* Interactive animation configuration 交互动画配置 ************************
+     **************************************************************************************************
+     ** 1.To use interactive animations, first set --use-dynamic-effect` to 1, Then adjust other 
+     **   configuration items as needed.
+     ** 2.To turn off all interactive animations, set `--use-dynamic-effect` to 0
+     **                                           set `--list-ol-text-style` to italic
+     *
+     ** 1.若要使用交互动画, 请先将 `--use-dynamic-effect` 设置为 1, 然后根据需要调整其他配置项
+     ** 2.若要关闭全部交互动画, 请将 `--use-dynamic-effect` 设置为 0  
+     **                            `--list-ol-text-style` 设置为 italic
+     *
+     * 其余配置项请根据需要自行配置
+     * - 0: Close 关闭
+     * - 1: Open 开启
+     **************************************************************************************************/
+    /* Use/Close interactive animations 使用/关闭交互动画 */
+    --use-dynamic-effect: 1;
+
+    /* H1 interactive effect 一级标题交互效果 */
+    --h1-hover-effect: 1;
+
+    /* H2 interactive effect 二级标题交互效果 */
+    --h2-after-effect: 1;
+
+    /* H3 H4 H5 H6 interactive effect 三,四,五,六级标题交互效果 */
+    --h3-6-hover-effect: 1;
+
+    /* Paragraph interactive effect 段落交互效果 */
+    --p-hover-effect: 1;
+
+    /* Image interactive effect 图片交互效果 */
+    --img-hover-effect: 1;
+
+    /* Blockquote interactive effect 引用块交互效果 */
+    --blockquote-hover-effect: 1;
+    
+    /* Alert interactive effect 提示框交互效果 */
+    --alert-hover-effect: 1;
+    
+    /* Strong text interactive effect 粗体文本交互效果 */
+    --strong-hover-effect: 1;
+
+    /* Italic text interactive effect 斜体文本交互效果 */
+    --em-hover-effect: 1;
+
+    /* Underline interactive effect 下划线交互效果 */
+    --u-hover-effect: 1;
+
+    /* Marked text interactive effect 高亮文本交互效果 */
+    --mark-hover-effect: 1;
+
+    /* Deleted text interactive effect 删除线交互效果 */
+    --del-hover-effect: 1;
+
+    /* Inline code block interactive effect 内联代码块交互效果 */
+    --code-hover-effect: 1;
+
+    /* Code block interactive effect 代码块交互效果 */
+    --fence-hover-effect: 1;
+    
+    /* List interactive effect 列表交互效果
+     * The following two values ​​need to be changed synchronously
+     * 下面两个值需同步更改 0-italic or 1-normal */
+    --list-marker-effect: 1;
+    --list-ol-text-style: normal;
+    
+    /* Divider interactive effect 分割线交互效果 */
+    --hr-hover-effect: 1;
+    
+    /* Table interactive effect 表格交互效果 */
+    --table-hover-effect: 1;
+
+    /*************************** Theme color configuration 主题颜色配置 ********************************
+     **************************************************************************************************
+     * - 
+     **************************************************************************************************/
+     --body-text-color: #282c34;
+     --content-write-bg-color: #fefefe;
+     --selection-color: #def2e8;
+
+     --write-h1-before-bg: linear-gradient(90deg, rgba(152, 251, 152, 0), #e8f4ee, rgba(152, 251, 152, 0));
+
+     --write-h2-after-bg: linear-gradient(90deg, rgba(106, 158, 69, 0), #3ea174, rgba(106, 158, 69, 0));
+
+     --p-hover-bg-color: rgba(123, 181, 147, calc(0.1 * var(--p-hover-effect) * var(--use-dynamic-effect)));
+     
+     --ul-marker-color: #087725;
+     --ulul-marker-color: #087725;
+     --ululul-marker-color: #087725;
+
+     --ol-hover-marker-color:rgb(0, calc(100 * var(--list-marker-effect) * var(--use-dynamic-effect)), 0);
+
+     --blockquote-border-color: #2f845e;
+     --blockquote-bg-color: #e8f4eb;
+     --blockquote-hover-border-color: #2f845e;
+     --blockquote-thead-bg-color: #3b9457;
+     --blockquote-thead-text-color: #3b3b3b4e;
+     --blockquote-td-bg-color: #fafafa;
+
+     --alert-tip-border-color: #1F883D;
+     --alert-tip-bg-color: #e8f4eb;
+     --alert-tip-hover-border-color: #1F883D;
+     --alert-tip-thead-bg-color: #3b9457;
+     --alert-tip-thead-text-color: #fafbfa;
+
+     --alert-caution-border-color: #CF222E;
+     --alert-caution-bg-color: #f5ecec;
+     --alert-caution-hover-border-color: #CF222E;
+     --alert-caution-hover-bg-color: #cf222d0a;
+     --alter-caution-selection-bg-color: #cf222d17;
+     --alert-caution-text-color: #CF222E;
+     --alert-caution-thead-bg-color: #d83c46;
+     --alert-caution-thead-text-color: #fafbfa;
+     --alert-caution-td-hover-bg-color: #f5ecec;
+     --alert-caution-list-item-marker-color: #CF222E;
+
+     --alert-warning-border-color: #9A6700;
+     --alert-warning-bg-color: #f4f1e9;
+     --alert-warning-hover-border-color: #9A6700;
+     --alert-warning-hover-bg-color: #9a67000a;
+     --alert-warning-selection-bg-color: #9a670017;
+     --alert-warning-text-color: #9A6700;
+     --alert-warning-thead-bg-color: #b7831c;
+     --alert-warning-thead-text-color: #fafbfa;
+     --alert-warning-list-item-marker-color: #9A6700;
+
+     --alert-important-border-color: #8250DF;
+     --alert-important-bg-color: #eae6f2;
+     --alert-important-hover-border-color: #8250DF;
+     --alert-important-hover-bg-color: #8250df0a;
+     --alert-important-selection-bg-color: #8250df17;
+     --alert-important-text-color: #8250DF;
+     --alert-important-thead-bg-color: #8250DF;
+     --alert-important-thead-text-color: #fafbfa;
+     --alert-important-list-item-marker-color: #8250DF;
+
+     --alert-note-border-color: #0969DA;
+     --alert-note-bg-color: #e5ebf1;
+     --alert-note-hover-border-color: #0969DA;
+     --alert-note-hover-bg-color: #0969da0a;
+     --alert-note-selection-bg-color: #0969da17;
+     --alert-note-text-color: #0969DA;
+     --alert-note-thead-bg-color: #0969DA;
+     --alert-note-thead-text-color: #fafbfa;
+     --alert-note-list-item-marker-color: #0969DA;
+
+     --alert-code-bg-color: #67676716;
+     --alert-code-3circle-1: #fc625d;
+     --alert-code-3circle-2: #fdbc40;
+     --alert-code-3circle-3: #34c759;
+     --alert-td-bg-color: #fafafa;
+
+     --hr-bg-image: linear-gradient(90deg, #5ea67c, #2f845e, #5ea67c);
+     --hr-box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+
+     --table-border-color: #e0e0e0;
+     --table-td-hover-bg: rgba(239, 245, 242, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+     --blockquote-td-hover-bg: rgba(239, 245, 242, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+     --alert-tip-td-hover-bg: rgba(239, 245, 242, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+     --alert-caution-td-hover-bg: rgba(245, 236, 236, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+     --alert-warning-td-hover-bg: rgba(245, 241, 236, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+     --alert-important-td-hover-bg: rgba(236, 236, 245, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+     --alert-note-td-hover-bg: rgba(236, 236, 245, calc(0.7 * var(--table-hover-effect))) calc(var(--table-hover-effect) * 100%);
+
+     --table-thead-bg-color: #eff5f2;
+     --table-thead-text-color: #06621e;
+
+     --table-tbody-border-color: #e8f4ee;
+     --table-edit-bg-color: #ffffff;
+     --table-edit-hover-bg-color: #e8f4ee;
+
+     --table-webkit-box-shadow-color1: rgba(0, 0, 0, 0.16);
+     --table-webkit-box-shadow-color2: rgba(0, 0, 0, 0.12);
+
+     --table-reset-bg-color: #ffffff;
+     --table-reset-input-color: #282c34;
+     --table-some-border-top-color: #eee;
+
+     --table-meta-block-bg-color: #eaf3ec;
+     --table-meta-block-color: #3f8a5f;
+
+     --task-list-border-color: #737373;
+     --task-list-bg-color: #ffffff;
+     --task-list-input-after-border-color: #fff;
+     --task-list-input-checked-bg-color: #399b6f;
+     --task-list-done-color: #999;
+
+     --math-html-webkit-box-shadow-color1: rgba(0, 0, 0, 0.16);
+     --math-html-webkit-box-shadow-color2: rgba(0, 0, 0, 0.12);
+     --math-html-rawblock-bg-color: #f5f6f7;
+     --math-html-rawblock-control-bg-color: #f5f6f7;
+     --math-html-rawblock-tooltip-bg-color: #f5f6f7;
+     --math-html-rawblock-input-color: #282c34;
+     --math-html-rawblock-gutter-bg-color: #f5f6f7;
+     --math-html-rawblock-selected-bg-color: #bac6e9;
+     --math-html-rawblock-selected-bg-color2: #def2e8;
+
+     --strong-color: #06621e;
+     --em-color: #000000;
+     --em-hover-color: #006400;
+     --u-border-color: rgb(9, 156, 70);
+
+     --code-bg-color: rgba(221, 235, 213, 0.5);
+     --code-color: #359d09;
+     --code-hover-bg-color: rgba(221, 235, 213, calc(0.5 + 0.5 * var(--code-hover-effect) * var(--use-dynamic-effect)));
+
+     --del-color: rgba(50, 100, 50, 0.5);
+     --del-text-decoration-color:rgba(76, 175, 80, 0.7);
+     --del-hover-color: rgba(50, 100, 50, calc(0.5 + 0.5 * var(--del-hover-effect) * var(--use-dynamic-effect)));
+     --del-hover-text-decoration-color: rgba(76, 175, 80, calc(0.7 + 0.3 * var(--del-hover-effect) * var(--use-dynamic-effect)));
+
+     --mark-bg-color: #aee6c3;
+     --mark-hover-bg-color: rgba(174, 230, 195, calc(1 - 0.5 * var(--mark-hover-effect) * var(--use-dynamic-effect)));
+
+     --a-color: #0c8f94;
+     --a-hover-color: #02502a;
+
+     --code-fences-color: #2f4f4f;
+     --code-fences-bg-color: #ffffff;
+     --code-fences-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+     --code-fences-before-bg: #015e19;
+     --code-fences-before-box-shadow: 20px 0 #068f28, 40px 0 rgb(116, 219, 38);
+     --code-fences-3circle-1: #fc625d;
+     --code-fences-3circle-2: #fdbc40;
+     --code-fences-3circle-3: #34c759;
+
+     --cm-s-inner-linenumber-color: #2f845e;
+
+     --scrollbar-track-bg: #fafafa;
+     --scrollbar-thumb-bg: linear-gradient(to top right, #4aad23, #1b5b3e) !important;
+
+     --quick-open-bg-color: #fff;
+     --quick-open-color: #282c34;
+     --quick-open-item-active-bg-color: #bac6e9;
+     --quick-open-category-border-color: #eee;
+
+     --modal-dialog-webkit-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+     --modal-dialog-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+     --modal-dialog-bg-color: #f5f6f7;
+     --modal-dialog-btn-default-hover-bg-color: #bac6e9;
+     
+     --preferences-color: #282c34;
+     --preference-sidebar-nav-group-item-active-color: #efefef;
+     --preference-sidebar-nav-group-item-active-bg-color: #2f845e;
+
+     --html-for-mac-sidebar-webkit-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+     --html-for-mac-sidebar-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+
+     --notification-bg-color: #fff;
+     --notification-hover-bg-color: #bac6e9;
+     --menu-sidebar-color: #282c34;
+     --menu-sidebar-list-border-color: #2f353a;
+     --menu-sidebar-list-bg-color: #2f353a;
+     --menu-sidebar-li-a-color: #e3dede;
+     --menu-sidebar-li-a-active-hover-color: #3e4249;
+     --megamenu-content-color: #000;
+
+     --sidebar-bg-color: #2f845e;
+     --sidebar-content-file-list-item-border-color: #eee;
+     --sidebar-content-file-list-item-active-bg-color: rgba(66, 185, 131, 0.1);
+     --sidebar-content-file-list-item-active-border-color: #2f845e;
+     --sidebar-content-file-list-item-search-pannel-border-color: #eee;
+     --sidebar-content-file-list-item-search-pannel-search-option-btn-bg-color: #fff;
+     --file-tree-node-hover-border-color: #2f845e;
+     --file-tree-node-hover-bg-color: rgba(66, 185, 131, 0.1);
+     --file-tree-node-active-border-color: #2f845e;
+     --file-tree-node-active-bg-color: rgba(66, 185, 131, 0.1);
+     --file-library-file-node-hover-border-color: #2f845e;
+     --file-library-file-node-hover-bg-color: rgba(66, 185, 131, 0.1);
+     
+     --outline-item-hover-bg-color: #e8f4ee;
+     --sidebar-footer-border-color: #eee;
+     --sidebar-footer-hover-bg-color: #caebdb;
+     --sidebar-files-menu-webkit-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+     --sidebar-files-menu-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+
+     --dropdown-menu-border-color: #eee;
+     --dropdown-menu-li-a-color: #282c34;
+     --dropdown-menu-li-a-hover-color: #e8f4ee;
+     --dropdown-menu-divider-border-color: #fff;
+
+     --toc-bg-color: #fff;
+     --toc-webkit-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+     --toc-box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+     --toc-hover-bg-color: #caebdb;
+
+     --auto-suggest-container-bg-color: #d4eee1;
+
+     --source-color: #6a6a6a;
+     --source-cm-header-color: #428bca;
+     --source-cm-atom-color: #777777;
+}
+
+content #write {
+    background-color: var(--content-write-bg-color);
+    max-width: 90%;
+    margin: 0 auto;
+    padding-bottom: 7.5rem;
+}
+
+content #write p {
+    word-spacing: 0.1rem;
+    line-height: 1.9rem;
+    margin: 3px;
+}
+
+content #write ol li {
+    padding-left: 0.5rem;
+}
+
+content #write>h5.md-focus:before {
+    top: 2px;
+}
+
+::-moz-selection {
+    background-color: var(--selection-color);
+}
+
+::selection {
+    background-color: var(--selection-color);
+}
+
+/* h1-h3 */
+#write h1,
+#write h2,
+#write h3 {
+    font-style: normal;
+}
+
+#write h1,
+#write h2 {
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+#write h1 {
+    font-size: 2.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+
+#write h1:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--write-h1-before-bg);
+    transition: transform 0.4s ease;
+    transform: scaleX(0);
+    transform-origin: center;
+    z-index: -1;
+    display: calc(var(--h1-hover-effect) * var(--use-dynamic-effect));
+}
+
+#write h1:hover {
+    transform: scale(calc(1 + 0.1 * var(--h1-hover-effect) * var(--use-dynamic-effect)));
+}
+
+#write h1:hover:before {
+    transform: scaleX(calc(var(--h1-hover-effect) * var(--use-dynamic-effect)));
+}
+
+#write h2 {
+    font-size: 2rem;
+    position: relative;
+    padding-bottom: 0rem;
+    font-weight: bold;
+    margin-bottom: 0rem;
+}
+
+#write h2:after {
+    content: "";
+    display: block;
+    width: 30rem;
+    height: 2.5px;
+    margin: 0.5rem auto 0;
+    background: var(--write-h2-after-bg);
+    border-radius: 10px;
+    transform: scaleX(0);
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+
+#write h2:hover:after {
+    transform: scaleX(calc(1 * var(--h2-after-effect) * var(--use-dynamic-effect)));
+}
+
+#write h3 {
+    font-size: 1.8rem;
+}
+
+#write h4 {
+    font-size: 1.5rem;
+}
+
+#write h5 {
+    font-size: 1.3rem;
+}
+
+#write h6 {
+    font-size: 1.2rem;
+}
+
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+    position: relative;
+    margin-top: 1.0rem;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+#write h3:hover,
+#write h4:hover,
+#write h5:hover,
+#write h6:hover {
+    transform: scale(calc(1 + 0.01 * var(--h3-6-hover-effect) * var(--use-dynamic-effect)));
+}
+
+/* image */
+img {
+    border-radius: 10px;
+    max-width: 100%;
+    display: block;
+    margin: 1em auto;
+    transition: transform 0.15s ease, border-radius 0.15s ease;
+}
+
+img:hover {
+    transform: scale(calc(1 + 0.01 * var(--img-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(10px - 10px * var(--img-hover-effect) * var(--use-dynamic-effect));
+}
+
+/* paragraph */
+p {
+    font-size: 1rem;
+    padding: 0 0.3rem;
+    transition: all 0.25s ease;
+}
+
+p:not(:has(img)):hover {
+    background-color: var(--p-hover-bg-color);
+}
+
+p.md-toc-content:hover {
+    padding-left: 20px;
+}
+
+/* ul ol */
+ul,
+ol {
+    padding-left: 1.5rem;
+}
+
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(calc(1 + 0.3 * var(--list-marker-effect) * var(--use-dynamic-effect)));
+    }
+}
+
+ul .md-list-item::marker {
+    list-style-type: disc;
+    font-size: 27px !important;
+    color: var(--ul-marker-color);
+    transition: transform 0.3s;
+}
+
+ul .md-list-item:hover::marker {
+    animation: bounce 0.6s ease-in-out;
+}
+
+ul ul .md-list-item::marker {
+    list-style-type: circle;
+    font-size: 27px;
+    color: var(--ulul-marker-color);
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+ul ul .md-list-item:hover::marker {
+    animation: bounce 0.6s ease-in-out;
+}
+
+ul ul ul .md-list-item::marker {
+    list-style-type: square;
+    font-size: 27px;
+    color: var(--ululul-marker-color);
+    transition: transform 0.3s;
+}
+
+ul ul ul .md-list-item:hover::marker {
+    animation: bounce 0.6s ease-in-out;
+}
+
+ol .md-list-item::marker {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 20px;
+    font-style: italic;
+    transition: font-weight 0.2s ease, font-style 0.2s ease, color 0.2s ease, font-size 0.2s ease;
+}
+
+ol .md-list-item:hover::marker {
+    font-style: var(--list-ol-text-style);
+    font-weight: calc(500 + 100 * var(--list-marker-effect) * var(--use-dynamic-effect));
+    font-size: calc(20px + 3px * var(--list-marker-effect) * var(--use-dynamic-effect));
+    color: var(--ol-hover-marker-color);
+}
+
+/* blockquote */
+blockquote {
+    padding: 0.5rem 1rem;
+    border-left: 8px solid var(--blockquote-border-color);
+    background-color: var(--blockquote-bg-color);
+    border-radius: 7px;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease, border-left 0.3s ease;
+}
+
+blockquote p {
+    margin: 0.1rem 0;
+}
+
+blockquote:hover {
+    border-left: calc(8px + 1px * var(--blockquote-hover-effect) * var(--use-dynamic-effect)) solid var(--blockquote-hover-border-color);
+    box-shadow: calc(0px + 1px * var(--blockquote-hover-effect) * var(--use-dynamic-effect)) calc(1px + 1px * var(--blockquote-hover-effect) * var(--use-dynamic-effect)) calc(3px + 3px * var(--blockquote-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 * var(--blockquote-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(7px + 8px * var(--blockquote-hover-effect) * var(--use-dynamic-effect));
+}
+
+blockquote table thead,
+blockquote .md-table-fig .md-table thead {
+    background-color: var(--blockquote-thead-bg-color);
+    color: var(--blockquote-thead-text-color);
+}
+
+blockquote td {
+    background-color: var(--blockquote-td-bg-color);
+}
+
+.md-alert.md-alert-tip {
+    padding: 0.5rem 1rem;
+    border-left: 8px solid var(--alert-tip-border-color);
+    background-color: var(--alert-tip-bg-color);
+    border-radius: 7px;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease, border-left 0.3s ease;
+}
+
+.md-alert.md-alert-tip:hover {
+    border-left: calc(8px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) solid var(--alert-tip-hover-border-color);
+    box-shadow: calc(0px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(1px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(3px + 3px * var(--alert-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 * var(--alert-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(7px + 8px * var(--alert-hover-effect) * var(--use-dynamic-effect));
+}
+
+.md-alert.md-alert-tip table thead,
+.md-alert.md-alert-tip .md-table-fig .md-table thead {
+    background-color: var(--alert-tip-thead-bg-color);
+    color: var(--alert-tip-thead-text-color);
+}
+
+.md-alert.md-alert-caution {
+    padding: 0.5rem 1rem;
+    border-left: 8px solid var(--alert-caution-border-color);
+    background-color: var(--alert-caution-bg-color);
+    border-radius: 7px;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease, border-left 0.3s ease;
+}
+
+.md-alert.md-alert-caution:hover {
+    border-left: calc(8px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) solid var(--alert-caution-hover-border-color);
+    box-shadow: calc(0px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(1px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(3px + 3px * var(--alert-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 * var(--alert-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(7px + 8px * var(--alert-hover-effect) * var(--use-dynamic-effect));
+}
+
+.md-alert.md-alert-caution p:hover {
+    background-color: var(--alert-caution-hover-bg-color);
+}
+
+.md-alert.md-alert-caution ::selection {
+    background-color: var(--alter-caution-selection-bg-color);
+}
+
+.md-alert.md-alert-caution strong,
+.md-alert.md-alert-caution em,
+.md-alert.md-alert-caution code,
+.md-alert.md-alert-caution a {
+    color: var(--alert-caution-text-color);
+}
+
+.md-alert.md-alert-caution table thead,
+.md-alert.md-alert-caution .md-table-fig .md-table thead {
+    background-color: var(--alert-caution-thead-bg-color);
+    color: var(--alert-caution-thead-text-color);
+}
+
+.md-alert.md-alert-caution td:hover {
+    background-color: var(--alert-caution-td-hover-bg-color);
+}
+
+.md-alert.md-alert-caution ul .md-list-item::marker,
+.md-alert.md-alert-caution ul ul .md-list-item::marker,
+.md-alert.md-alert-caution ul ul .md-list-item::marker,
+.md-alert.md-alert-caution ol .md-list-item:hover::marker {
+    color: var(--alert-caution-list-item-marker-color);
+}
+
+.md-alert.md-alert-warning {
+    padding: 0.5rem 1rem;
+    border-left: 8px solid var(--alert-warning-border-color);
+    background-color: var(--alert-warning-bg-color);
+    border-radius: 7px;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease, border-left 0.3s ease;
+}
+
+.md-alert.md-alert-warning:hover {
+    border-left: calc(8px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) solid var(--alert-warning-hover-border-color);
+    box-shadow: calc(0px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(1px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(3px + 3px * var(--alert-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 * var(--alert-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(7px + 8px * var(--alert-hover-effect) * var(--use-dynamic-effect));
+}
+
+.md-alert.md-alert-warning p:hover {
+    background-color: var(--alert-warning-hover-bg-color);
+}
+
+.md-alert.md-alert-warning ::selection {
+    background-color: var(--alert-warning-selection-bg-color);
+}
+
+.md-alert.md-alert-warning strong,
+.md-alert.md-alert-warning em,
+.md-alert.md-alert-warning code,
+.md-alert.md-alert-warning a {
+    color: var(--alert-warning-text-color);
+}
+
+.md-alert.md-alert-warning table thead,
+.md-alert.md-alert-warning .md-table-fig .md-table thead {
+    background-color: var(--alert-warning-thead-bg-color);
+    color: var(--alert-warning-thead-text-color);
+}
+
+.md-alert.md-alert-warning ul .md-list-item::marker,
+.md-alert.md-alert-warning ul ul .md-list-item::marker,
+.md-alert.md-alert-warning ul ul .md-list-item::marker,
+.md-alert.md-alert-warning ol .md-list-item:hover::marker {
+    color: var(--alert-warning-list-item-marker-color);
+}
+
+.md-alert.md-alert-important {
+    padding: 0.5rem 1rem;
+    border-left: 8px solid var(--alert-important-border-color);
+    background-color: var(--alert-important-bg-color);
+    border-radius: 7px;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease, border-left 0.3s ease;
+}
+
+.md-alert.md-alert-important:hover {
+    border-left: calc(8px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) solid var(--alert-important-hover-border-color);
+    box-shadow: calc(0px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(1px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(3px + 3px * var(--alert-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 * var(--alert-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(7px + 8px * var(--alert-hover-effect) * var(--use-dynamic-effect));
+}
+
+.md-alert.md-alert-important p:hover {
+    background-color: var(--alert-important-hover-bg-color);
+}
+
+.md-alert.md-alert-important ::selection {
+    background-color: var(--alert-important-selection-bg-color);
+}
+
+.md-alert.md-alert-important strong,
+.md-alert.md-alert-important em,
+.md-alert.md-alert-important code,
+.md-alert.md-alert-important a {
+    color: var(--alert-important-text-color);
+}
+
+.md-alert.md-alert-important table thead,
+.md-alert.md-alert-important .md-table-fig .md-table thead {
+    background-color: var(--alert-important-thead-bg-color);
+    color: var(--alert-important-thead-text-color);
+}
+
+.md-alert.md-alert-important ul .md-list-item::marker,
+.md-alert.md-alert-important ul ul .md-list-item::marker,
+.md-alert.md-alert-important ul ul .md-list-item::marker,
+.md-alert.md-alert-important ol .md-list-item:hover::marker {
+    color: var(--alert-important-list-item-marker-color);
+}
+
+.md-alert.md-alert-note {
+    padding: 0.5rem 1rem;
+    border-left: 8px solid var(--alert-note-border-color);
+    background-color: var(--alert-note-bg-color);
+    border-radius: 7px;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease, border-left 0.3s ease;
+}
+
+.md-alert.md-alert-note:hover {
+    border-left: calc(8px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) solid var(--alert-note-hover-border-color);
+    box-shadow: calc(0px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(1px + 1px * var(--alert-hover-effect) * var(--use-dynamic-effect)) calc(3px + 3px * var(--alert-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 * var(--alert-hover-effect) * var(--use-dynamic-effect)));
+    border-radius: calc(7px + 8px * var(--alert-hover-effect) * var(--use-dynamic-effect));
+}
+
+.md-alert.md-alert-note p:hover {
+    background-color: var(--alert-note-hover-bg-color);
+}  
+
+.md-alert.md-alert-note ::selection {
+    background-color: var(--alert-note-selection-bg-color);
+}
+
+.md-alert.md-alert-note strong,
+.md-alert.md-alert-note em,
+.md-alert.md-alert-note code,
+.md-alert.md-alert-note a {
+    color: var(--alert-note-text-color);
+}
+
+.md-alert.md-alert-note table thead,
+.md-alert.md-alert-note .md-table-fig .md-table thead {
+    background-color: var(--alert-note-thead-bg-color);
+    color: var(--alert-note-thead-text-color);
+}
+
+.md-alert.md-alert-note ul .md-list-item::marker,
+.md-alert.md-alert-note ul ul .md-list-item::marker,
+.md-alert.md-alert-note ul ul .md-list-item::marker,
+.md-alert.md-alert-note ol .md-list-item:hover::marker {
+    color: var(--alert-note-list-item-marker-color);
+}
+
+.md-alert p {
+    margin: 0.1rem 0;
+}
+
+blockquote code,
+.md-alert.md-alert-tip code,
+.md-alert.md-alert-caution code,
+.md-alert.md-alert-warning code,
+.md-alert.md-alert-important code,
+.md-alert.md-alert-note code {
+    background-color: var(--alert-code-bg-color);
+}
+
+.md-alert.md-alert-tip .md-fences::before,
+.md-alert.md-alert-caution .md-fences::before,
+.md-alert.md-alert-warning .md-fences::before,
+.md-alert.md-alert-important .md-fences::before,
+.md-alert.md-alert-note .md-fences::before {
+    background: var(--alert-code-3circle-1);
+    box-shadow: 20px 0 var(--alert-code-3circle-2), 40px 0 var(--alert-code-3circle-3);
+}
+
+blockquote td,
+.md-alert.md-alert-tip td,
+.md-alert.md-alert-caution td,
+.md-alert.md-alert-warning td,
+.md-alert.md-alert-important td,
+.md-alert.md-alert-note td {
+    background-color: var(--alert-td-bg-color);
+}
+
+.md-alert-text-container {
+    font-size: 20px;
+}
+
+/* horizontal line */
+hr {
+    position: relative;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    border: none;
+    border-top: 2px solid transparent;
+    background-image: var(--hr-bg-image);
+    height: 1.5px;
+    overflow: visible;
+    color: #abb2bf;
+    opacity: 0.8;
+    border-radius: 5px;
+    box-shadow: var(--hr-box-shadow);
+    animation: dashAnimation 0.5s ease-in-out;
+
+    transition: transform 0.3s ease, background-position 0.3s ease, height 0.3s ease;
+    background-size: 200% 100%;
+    background-position: 0 0;
+}
+
+hr:hover {
+    background-position: calc(100% * var(--hr-hover-effect) * var(--use-dynamic-effect)), 0;
+    transform: scale(calc(1 + 0.02 * var(--hr-hover-effect) * var(--use-dynamic-effect)));
+    height: calc(1.5px + 1px * var(--hr-hover-effect) * var(--use-dynamic-effect));
+}
+
+@keyframes dashAnimation {
+    0% {
+        width: calc(100% - 100% * var(--hr-hover-effect) * var(--use-dynamic-effect));
+        opacity: calc(1 - 1 * var(--hr-hover-effect) * var(--use-dynamic-effect));
+    }
+
+    100% {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+/* table */
+table,
+.md-table-fig .md-table {
+    border: 1px solid var(--table-border-color);
+    border-radius: 10px;
+    border-collapse: separate;
+    overflow: hidden;
+}
+
+table th,
+table td,
+.md-table-fig .md-table th,
+.md-table-fig .md-table td {
+    padding: 10px 16px;
+    border-top: 1px solid var(--table-border-color);
+    border: 0.5px solid var(--table-border-color);
+    transition: all 0.3s ease;
+}
+
+table th,
+.md-table-fig .md-table th {
+    border-bottom: 1px solid var(--table-border-color);
+    border-top: 0;
+}
+
+table td:hover,
+.md-table-fig .md-table td:hover {
+    background: var(--table-td-hover-bg);
+    transition: all calc(0.3s * var(--table-hover-effect)) ease;
+}
+
+blockquote td:hover {
+    background: var(--blockquote-td-hover-bg);
+}
+
+.md-alert.md-alert-tip td:hover {
+    background: var(--alert-tip-td-hover-bg);
+}
+
+.md-alert.md-alert-caution td:hover {
+    background: var(--alert-caution-td-hover-bg);
+}
+
+.md-alert.md-alert-warning td:hover {
+    background: var(--alert-warning-td-hover-bg);
+}
+
+.md-alert.md-alert-important td:hover {
+    background: var(--alert-important-td-hover-bg);
+}
+
+.md-alert.md-alert-note td:hover {
+    background: var(--alert-note-td-hover-bg);
+}
+
+table thead,
+.md-table-fig .md-table thead {
+    background-color: var(--table-thead-bg-color);
+    color: var(--table-thead-text-color);
+}
+
+table tbody+tbody,
+.md-table-fig .md-table tbody+tbody {
+    border-top: 2px solid var(--table-tbody-border-color);
+}
+
+.md-table-fig .md-table-edit {
+    background-color: var(--table-edit-bg-color);
+}
+
+.md-table-fig .md-table-edit .btn-default:hover {
+    background-color: var(--table-edit-hover-bg-color);
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover {
+    -webkit-box-shadow: 0 2px 5px 0 var(--table-webkit-box-shadow-color1), 0 2px 10px 0 var(--table-webkit-box-shadow-color2);
+    box-shadow: 0 2px 5px 0 var(--table-webkit-box-shadow-color1), 0 2px 10px 0 var(--table-webkit-box-shadow-color2);
+    border: none;
+    padding: 0;
+    background-color: transparent;
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover .arrow {
+    top: -10px;
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover .arrow::after {
+    border-bottom-color: var(--table-border-color);
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover .md-reset {
+    border-radius: 10px;
+    background-color: var(--table-reset-bg-color);
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover .md-reset input {
+    color: var(--table-reset-input-color) !important;
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover .md-reset input#md-grid-width,
+.md-table-fig .md-table-edit .md-table-resize-popover .md-reset input#md-grid-height {
+    text-align: center;
+}
+
+.md-table-fig .md-table-edit .md-table-resize-popover .popover-title {
+    border-top: 1px solid var(--table-some-border-top-color);
+}
+
+/* yaml front matter */
+#write pre.md-meta-block {
+    background: var(--table-meta-block-bg-color);
+    color: var(--table-meta-block-color);
+    border: 0;
+    border-radius: 6px;
+    line-height: 1.3rem;
+    padding: 0.5rem 1.5rem;
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+}
+
+/* table of contents */
+.md-toc {
+    margin-bottom: 1.25rem;
+}
+
+/* task list */
+.md-task-list-item>input::before {
+    content: "";
+    position: absolute;
+    top: -1.5px;
+    left: -3.5px;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--task-list-border-color);
+    background: var(--task-list-bg-color);
+    -webkit-transition: background-color 200ms ease-in-out;
+    transition: background-color 200ms ease-in-out;
+}
+
+.md-task-list-item>input::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 1px;
+    width: 0.6rem;
+    height: 0.3rem;
+    border:2px solid var(--task-list-input-after-border-color);
+    border-top: 0;
+    border-right: 0;
+    -webkit-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    opacity: 0;
+    -webkit-transition: opacity 200ms ease-in-out;
+    transition: opacity 200ms ease-in-out;
+}
+
+.md-task-list-item>input:checked::before {
+    background-color: var(--task-list-input-checked-bg-color);
+    border: none;
+}
+
+.md-task-list-item>input:checked::after {
+    opacity: 1;
+}
+
+.md-task-list-item.task-list-done {
+    text-decoration: line-through;
+    color: var(--task-list-done-color);
+}
+
+/* footnote */
+.footnotes {
+    font-size: 1rem;
+}
+
+/* math,html block common */
+.mathjax-block[contenteditable="false"]:active,
+.mathjax-block[contenteditable="false"]:focus,
+.md-htmlblock[contenteditable="false"]:active,
+.md-htmlblock[contenteditable="false"]:focus {
+    -webkit-box-shadow: 0 2px 5px 0 var(--math-html-webkit-box-shadow-color1), 0 2px 10px 0 var(--math-html-webkit-box-shadow-color2);
+    box-shadow: 0 2px 5px 0 var(--math-html-webkit-box-shadow-color1), 0 2px 10px 0 var(--math-html-webkit-box-shadow-color2);
+}
+
+.mathjax-block:hover .md-rawblock-container,
+.mathjax-block:hover .md-rawblock-tooltip,
+.md-htmlblock:hover .md-rawblock-container,
+.md-htmlblock:hover .md-rawblock-tooltip {
+    background-color: var(--math-html-rawblock-bg-color);
+    -webkit-animation: showRawBlockTooltip 0s linear;
+    animation: showRawBlockTooltip 0s linear;
+}
+
+.mathjax-block:hover .md-rawblock-container,
+.md-htmlblock:hover .md-rawblock-container {
+    border-radius: 6px 0 6px 6px;
+}
+
+.mathjax-block .md-rawblock-control,
+.md-htmlblock .md-rawblock-control {
+    background-color: var(--math-html-rawblock-control-bg-color);
+}
+
+.mathjax-block .md-rawblock-tooltip,
+.md-htmlblock .md-rawblock-tooltip {
+    background-color: var(--math-html-rawblock-tooltip-bg-color);
+    -webkit-animation: showRawBlockTooltip 0s linear;
+    animation: showRawBlockTooltip 0s linear;
+    border-radius: 4px 4px 0 0;
+}
+
+/* math block */
+.mathjax-block .md-mathblock-panel .code-tooltip[contenteditable="false"] {
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
+.mathjax-block .md-mathblock-panel .md-rawblock-before {
+    padding-top: 6px;
+    border-top-left-radius: 6px;
+}
+
+.mathjax-block .md-mathblock-panel .md-rawblock-after {
+    padding-bottom: 6px;
+}
+
+.mathjax-block .md-mathblock-panel .md-rawblock-input .cm-s-inner {
+    color: var(--math-html-rawblock-input-color);
+}
+
+.mathjax-block .md-mathblock-panel .md-rawblock-input .cm-s-inner .CodeMirror-lines {
+    color: var(--math-html-rawblock-input-color);
+}
+
+.mathjax-block .md-mathblock-panel .md-rawblock-input .cm-s-inner .CodeMirror-gutters {
+    background-color: var(--math-html-rawblock-gutter-bg-color);
+}
+
+.mathjax-block .md-mathblock-panel .md-rawblock-input .cm-s-inner .CodeMirror-selected,
+.mathjax-block .md-mathblock-panel .md-rawblock-input .cm-s-inner .CodeMirror-selectedtext {
+    background-color: var(--math-html-rawblock-selected-bg-color) !important;
+}
+
+.mathjax-block .md-math-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* html block */
+.md-htmlblock .md-htmlblock-panel {
+    border-radius: 10px;
+    border-top-right-radius: 0;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.md-htmlblock .md-htmlblock-panel .md-rawblock-input {
+    padding-top: 14px;
+    padding-bottom: 10px;
+}
+
+.md-htmlblock .md-htmlblock-panel .md-rawblock-input .cm-s-inner .CodeMirror-selected,
+.md-htmlblock .md-htmlblock-panel .md-rawblock-input .cm-s-inner .CodeMirror-selectedtext {
+    background-color: var(--math-html-rawblock-selected-bg-color2) !important;
+}
+
+/* strong */
+strong {
+    font-weight: bold;
+    color: var(--strong-color);
+    font-size: 1.05rem;
+    transition: font-size 0.3s ease, padding 0.3s ease;
+    display: inline-block;
+    margin: 0 2px;
+}
+
+strong:hover {
+    font-size: calc(1.05rem + 0.05rem * var(--strong-hover-effect) * var(--use-dynamic-effect));
+    padding: calc(0px + 3px * var(--strong-hover-effect) * var(--use-dynamic-effect));
+}
+
+/* emphasis */
+em {
+    background-color: inherit;
+    color: var(--em-color);
+    transition: all 0.3s ease;
+    padding-left: 1px;
+    padding-right: 1px;
+}
+
+em:hover {
+    color: var(--em-hover-color);
+    font-weight: calc(500 + 100 * var(--em-hover-effect) * var(--use-dynamic-effect));
+    padding-left: calc(1px + 2px * var(--em-hover-effect) * var(--use-dynamic-effect));
+    padding-right: calc(1px + 2px * var(--em-hover-effect) * var(--use-dynamic-effect));
+}
+
+/* underline */
+u {
+    background-color: inherit;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid var(--u-border-color);
+    padding-bottom: 2.5px;
+    transition: all 0.3s ease;
+}
+
+u:hover {
+    border: calc(2px * var(--u-hover-effect) * var(--use-dynamic-effect)) solid var(--u-border-color);
+    padding: calc(0px + 4px * var(--u-hover-effect) * var(--use-dynamic-effect));
+    margin: calc(0px + 4px * var(--u-hover-effect) * var(--use-dynamic-effect));
+    border-radius: calc(0px + 7px * var(--u-hover-effect) * var(--use-dynamic-effect));
+    border-bottom: 2px solid var(--u-border-color);
+    padding-bottom: 2.5px;
+}
+
+/* code */
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code {
+    font-size: inherit;
+}
+
+code {
+    background-color: var(--code-bg-color);
+    color: var(--code-color);
+    font-family: "Fira Code", Consolas, "Lucida Console", "Courier", monospace, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 550;
+    margin: 0 2px;
+    padding: 3px 3px 1px;
+    border-radius: 7px;
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+code:hover {
+    background-color: var(--code-hover-bg-color);
+    font-weight: calc(550 + 150 * var(--code-hover-effect) * var(--use-dynamic-effect));
+    padding: 3px 3px calc(1px + 2px * var(--code-hover-effect) * var(--use-dynamic-effect));
+}
+
+/* strike */
+del {
+    color: var(--del-color);
+    text-decoration: line-through;
+    text-decoration-color: var(--del-text-decoration-color);
+    text-decoration-thickness: 1.5px;
+    font-style: italic;
+    opacity: 0.8;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+del:hover {
+    color: var(--del-hover-color);
+    opacity: calc(0.8 + 0.2 * var(--del-hover-effect) * var(--use-dynamic-effect));
+    text-decoration-color: var(--del-hover-text-decoration-color);
+}
+
+/* hightlight */
+mark {
+    font-weight: 500;
+    background-color: var(--mark-bg-color);
+    color: inherit;
+    margin: 0 2px;
+    padding: 3px 3px 2.5px;
+    border-radius: 0px;
+    transition: all 0.3s ease
+}
+
+mark:hover {
+    border-radius: calc(0px + 7px * var(--mark-hover-effect) * var(--use-dynamic-effect));
+    background-color: var(--mark-hover-bg-color);
+    padding: 3px 3px calc(2.5px + 1.5px * var(--mark-hover-effect) * var(--use-dynamic-effect));
+}
+
+/* hyperlink */
+a {
+    background-color: inherit;
+    color: var(--a-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--a-hover-color);
+}
+
+a img {
+    border: none;
+}
+
+/* code fences */
+.md-fences {
+    font-family: "Fira Code", Consolas, "Lucida Console", "Courier", monospace, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--code-fences-color);
+    background-color: var(--code-fences-bg-color);
+    padding: 17px;
+    padding-top: 32px;
+    border-radius: 10px;
+    box-shadow: var(--code-fences-box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.md-fences::before {
+    background: var(--code-fences-before-bg);
+    border-radius: 50%;
+    box-shadow: var(--code-fences-before-box-shadow);
+    content: ' ';
+    height: 12px;
+    width: 12px;
+    position: absolute;
+    left: 13px;
+    top: 12px;
+    transition: all 0.3s ease;
+}
+
+/* 1. Scale animation */
+/* @keyframes bounce-code {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01); 
+    }
+} */
+
+/* 2. Displacement Animation */
+@keyframes bounce-code {
+
+    0%,
+    100% {
+        width: 100%;
+        height: 100%;
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(calc(-3px * var(--fence-hover-effect) * var(--use-dynamic-effect)), calc(-3px * var(--fence-hover-effect) * var(--use-dynamic-effect)));
+    }
+}
+
+.md-fences:hover {
+    animation: bounce-code 0.5s ease-in-out;
+    box-shadow: 0 calc(1px + 1px * var(--fence-hover-effect) * var(--use-dynamic-effect)) calc(3px + 1px * var(--fence-hover-effect) * var(--use-dynamic-effect)) rgba(0, 0, 0, calc(0.15 + 0.05 * var(--fence-hover-effect) * var(--use-dynamic-effect)));
+}
+
+.md-fences:hover::before {
+    background: var(--code-fences-3circle-1);
+    box-shadow: 20px 0 var(--code-fences-3circle-2), 40px 0 var(--code-fences-3circle-3);
+}
+
+.code-tooltip[contenteditable="false"] {
+    border-radius: 7px;
+}
+
+.cm-s-inner .CodeMirror-linenumber {
+    margin-left: 7px;
+    margin-right: 3px;
+    color: var(--cm-s-inner-linenumber-color);
+}
+
+/* 关键字 */
+.cm-s-inner .cm-keyword {
+    color: #222fa7;
+    font-weight: bold;
+}
+
+/* 操作符 */
+.cm-s-inner .cm-operator {
+    color: #006400;
+}
+
+/* 变量 */
+.cm-s-inner .cm-variable {
+    color: #239d37;
+    font-weight: bold;
+}
+
+/* 函数参数 */
+.cm-s-inner .cm-variable-2 {
+    color: #108979;
+}
+
+/* 类名 */
+.cm-s-inner .cm-variable-3 {
+    color: #183da2;
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* 内建函数 */
+.cm-s-inner .cm-builtin {
+    color: #006400;
+    font-style: italic;
+}
+
+/* 常量 */
+.cm-s-inner .cm-atom {
+    color: #3b8f8f;
+}
+
+/* 数字 */
+.cm-s-inner .cm-number {
+    color: #3e19cf;
+}
+
+/* 函数定义 */
+.cm-s-inner .cm-def {
+    color: #10623e;
+    font-weight: bold;
+}
+
+/* 字符串 */
+.cm-s-inner .cm-string {
+    color: #0264bf;
+    font-style: italic;
+}
+
+/* 模板字符串 */
+.cm-s-inner .cm-string-2 {
+    color: #6b8e23;
+}
+
+/* 注释 */
+.cm-s-inner .cm-comment {
+    color: #6a737d;
+    font-style: italic;
+}
+
+/* HTML 标签 */
+.cm-s-inner .cm-tag {
+    color: #042c99;
+}
+
+/* HTML 标签属性 */
+.cm-s-inner .cm-attribute {
+    color: #2b34e3;
+}
+
+/* CSS 属性 */
+.cm-s-inner .cm-property {
+    color: #2e8b57;
+}
+
+/* 选择器 */
+.cm-s-inner .cm-qualifier {
+    color: #2e8b57;
+}
+
+/* 元信息 */
+.cm-s-inner .cm-meta {
+    color: #099f8b;
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* 链接 */
+.cm-s-inner .cm-link {
+    color: #1565c0;
+    text-decoration: underline;
+}
+
+/* 错误信息 */
+.cm-s-inner .cm-error {
+    color: #d32f2f;
+    background-color: #fdd;
+}
+
+/* 布尔值 */
+.cm-s-inner .cm-boolean {
+    color: #228b22;
+    font-weight: bold;
+}
+
+/* 类型 */
+.cm-s-inner .cm-type {
+    color: #1565c0;
+    font-weight: bold;
+}
+
+/* 标题 */
+.cm-s-inner .cm-header {
+    color: #2e8b57;
+    font-weight: bold;
+}
+
+/* 引用 */
+.cm-s-inner .cm-quote {
+    color: #3503a8;
+    font-style: italic;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb-bg);
+    border-radius: 5px;
+}
+
+/* find dialog */
+#typora-quick-open {
+    background-color: var(--quick-open-bg-color);
+    color: var(--quick-open-color);
+}
+
+#typora-quick-open .typora-quick-open-item.active {
+    background-color: var(--quick-open-item-active-bg-color) !important;
+}
+
+#typora-quick-open .ty-quick-open-category-title {
+    border-top: 1px solid var(--quick-open-category-border-color) !important;
+}
+
+/* modal dialog */
+#common-dialog .modal-dialog .modal-content {
+    -webkit-box-shadow: var(--modal-dialog-webkit-box-shadow);
+    box-shadow: var(--modal-dialog-box-shadow);
+    background-color: var(--modal-dialog-bg-color);
+    border: none;
+    border-radius: 6px;
+}
+
+#common-dialog .modal-dialog .modal-content .modal-footer .btn-default:hover {
+    background-color: var(--modal-dialog-btn-default-hover-bg-color) !important;
+}
+
+/* preferences */
+.ty-preferences {
+    font-family: "Fira Code", Consolas, "Lucida Console", "Courier", monospace, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--preferences-color);
+}
+
+.ty-preferences .window-header h2 {
+    font-size: 1.6rem;
+}
+
+.ty-preferences .sidebar {
+    font-size: 1.4rem;
+}
+
+.ty-preferences .sidebar .nav-group-item.active,
+.ty-preferences .sidebar .nav-group-item:active {
+    color: var(--preference-sidebar-nav-group-item-active-color);
+    background-color: var(--preference-sidebar-nav-group-item-active-bg-color);
+}
+
+/* sidebar includes file-tree,articles and outline*/
+.html-for-mac #typora-sidebar {
+    -webkit-box-shadow: var(--html-for-mac-sidebar-webkit-box-shadow);
+    box-shadow: var(--html-for-mac-sidebar-box-shadow);
+}
+
+/* focus mode/typewriter mode notification  */
+#md-notification {
+    background-color: var(--notification-bg-color) !important;
+}
+
+#md-notification #ty-surpress-mode-warning-close-btn:hover {
+    background-color: var(--notification-hover-bg-color) !important;
+}
+
+/* Unibody sidebar */
+#megamenu-menu-sidebar {
+    color: var(--menu-sidebar-color);
+    font-size: 1rem;
+}
+
+#megamenu-menu-sidebar #megamenu-menu-list {
+    border-top-color: var(--menu-sidebar-list-border-color);
+    background-color: var(--menu-sidebar-list-bg-color);
+}
+
+#megamenu-menu-sidebar #megamenu-menu-list li a {
+    color: var(--menu-sidebar-li-a-color) !important;
+}
+
+#megamenu-menu-sidebar #megamenu-menu-list li a.active,
+#megamenu-menu-sidebar #megamenu-menu-list li a:hover {
+    background-color: var(--menu-sidebar-li-a-active-hover-color) !important;
+}
+
+#megamenu-menu-sidebar #megamenu-menu-list li a#m-saved {
+    background-color: transparent !important;
+}
+
+.megamenu-opened .megamenu-menu {
+    left: 0;
+}
+
+#megamenu-content {
+    color: var(--megamenu-content-color);
+}
+
+/* sidebar */
+#typora-sidebar .info-panel-tab-wrapper .info-panel-tab .info-panel-tab-border {
+    background-color: var(--sidebar-bg-color);
+    border-radius: 4px;
+}
+
+#typora-sidebar .sidebar-osx-tab .sidebar-tabs {
+    border-bottom-color: transparent;
+}
+
+#typora-sidebar #sidebar-content .file-list-item {
+    border-bottom: 1px solid var(--sidebar-content-file-list-item-border-color);
+}
+
+#typora-sidebar #sidebar-content .file-list-item.active {
+    background-color: var(--sidebar-content-file-list-item-active-bg-color);
+    border-left: 4px solid var(--sidebar-content-file-list-item-active-border-color);
+}
+
+#typora-sidebar #sidebar-content .ty-sidebar-search-panel {
+    border-bottom: 1px solid var(--sidebar-content-file-list-item-search-pannel-border-color);
+}
+
+#typora-sidebar #sidebar-content .ty-sidebar-search-panel .searchpanel-search-option-btn {
+    background-color: var(--sidebar-content-file-list-item-search-pannel-search-option-btn-bg-color);
+}
+
+#typora-sidebar #sidebar-content .sidebar-content-content .file-tree-node:not(.file-node-root):hover>.file-node-background {
+    border-left: 4px solid var(--file-tree-node-hover-border-color);
+    background-color: var(--file-tree-node-hover-bg-color);
+}
+
+#typora-sidebar #sidebar-content .sidebar-content-content .file-tree-node.active>.file-node-background {
+    border-color: var(--file-tree-node-active-border-color);
+    background-color: var(--file-tree-node-active-bg-color);
+}
+
+#typora-sidebar #sidebar-content .sidebar-content-content #file-library-list-children .file-library-file-node:hover {
+    border-left: 4px solid var(--file-library-file-node-hover-border-color);
+    background-color: var(--file-library-file-node-hover-bg-color);
+}
+
+#typora-sidebar #sidebar-content #outline-content .no-collapse-outline .outline-item {
+    line-height: 1.375rem;
+    font-size: 1rem;
+}
+
+#typora-sidebar #sidebar-content #outline-content .outline-expander:before {
+    color: inherit;
+    font-size: 14px;
+    top: auto;
+    content: "\f0da";
+    font-family: FontAwesome;
+}
+
+#typora-sidebar #sidebar-content #outline-content .outline-expander:hover:before,
+#typora-sidebar #sidebar-content #outline-content .outline-item-open>.outline-item>.outline-expander:before {
+    content: "\f0d7";
+}
+
+#typora-sidebar #sidebar-content #outline-content .outline-item:hover {
+    background-color: var(--outline-item-hover-bg-color) !important;
+}
+
+#typora-sidebar #ty-sidebar-footer {
+    border-top: 1px solid var(--sidebar-footer-border-color);
+}
+
+#typora-sidebar #ty-sidebar-footer .sidebar-footer-item:hover {
+    background-color: var(--sidebar-footer-hover-bg-color) !important;
+}
+
+#typora-sidebar #ty-sidebar-footer #sidebar-files-menu {
+    -webkit-box-shadow: var(--sidebar-files-menu-webkit-box-shadow);
+    box-shadow: var(--sidebar-files-menu-box-shadow);
+}
+
+/* dropdown menu */
+.dropdown-menu>.show+.menuitem-group-label.show {
+    border-top: 1px solid var(--dropdown-menu-border-color) !important;
+}
+
+.dropdown-menu li a {
+    color: var(--dropdown-menu-li-a-color) !important;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--dropdown-menu-li-a-hover-color) !important;
+}
+
+.dropdown-menu .divider {
+    border-color: var(--dropdown-menu-divider-border-color);
+}
+
+/* sidebar-files-menu,toc-dropmenu,suggest common */
+#sidebar-files-menu,
+#toc-dropmenu,
+.auto-suggest-container {
+    background-color: var(--toc-bg-color);
+    -webkit-box-shadow: var(--toc-webkit-box-shadow);
+    box-shadow: var(--toc-box-shadow);
+    border: none;
+}
+
+#toc-dropmenu .outline-item:hover {
+    background-color: var(--toc-hover-bg-color) !important;
+}
+
+/* emoji,fences,word suggest */
+.auto-suggest-container {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.auto-suggest-container li.active,
+.auto-suggest-container li:hover {
+    background-color: var(--auto-suggest-container-bg-color) !important;
+}
+
+/* source code mode */
+#typora-source {
+    font-family: "Fira Code", Consolas, "Lucida Console", "Courier", monospace, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--source-color);
+}
+
+#typora-source .cm-s-typora-default .cm-header,
+#typora-source .cm-s-typora-default .cm-property,
+#typora-source .CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+    color: var(--source-cm-header-color);
+}
+
+#typora-source .cm-s-typora-default .cm-atom,
+#typora-source .cm-s-typora-default .cm-number {
+    color: var(--source-cm-atom-color);
+}
+
+#typora-source .CodeMirror-selectedtext {
+    background-color: transparent !important;
+}
+
+.typora-node .file-list-item-parent-loc,
+.typora-node .file-list-item-time,
+.typora-node .file-list-item-summary {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media print {
+    body {
+        zoom: 70%;
+        margin: 0rem 1rem;
+        padding: 1rem;
+    }
+
+    table,
+    .md-table-fig .md-table {
+        border: none;
+        border-radius: 10px;
+        border-collapse: separate;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); 
+    }
+
+    table th,
+    table td,
+    .md-table-fig .md-table th,
+    .md-table-fig .md-table td {
+        padding: 10px 16px;
+        border-top: none;
+        border: none;
+    }
+
+    table th,
+    .md-table-fig .md-table th {
+        background-color: var(--table-thead-bg-color);
+        color: var(--table-thead-text-color);
+    }
+
+    blockquote table th,
+    blockquote .md-table-fig .md-table th {
+        background-color: var(--blockquote-thead-bg-color);
+        color: var(--blockquote-thead-text-color);
+    }
+
+    .md-alert.md-alert-tip table th,
+    .md-alert.md-alert-tip .md-table-fig .md-table th {
+        background-color: var(--alert-tip-thead-bg-color);
+        color: var(--alert-tip-thead-text-color);
+    }
+
+    .md-alert.md-alert-caution table th,
+    .md-alert.md-alert-caution .md-table-fig .md-table th {
+        background-color: var(--alert-caution-thead-bg-color);
+        color: var(--alert-caution-thead-text-color);
+    }
+
+    .md-alert.md-alert-warning table th,
+    .md-alert.md-alert-warning .md-table-fig .md-table th {
+        background-color: var(--alert-warning-thead-bg-color);
+        color: var(--alert-warning-thead-text-color);
+    }
+
+    .md-alert.md-alert-important table th,
+    .md-alert.md-alert-important .md-table-fig .md-table th {
+        background-color: var(--alert-important-thead-bg-color);
+        color: var(--alert-important-thead-text-color);
+    }
+
+    .md-alert.md-alert-note table th,
+    .md-alert.md-alert-note .md-table-fig .md-table th {
+        background-color: var(--alert-note-thead-bg-color);
+        color: var(--alert-note-thead-text-color);
+    }
+
+    :where(table, .md-table-fig .md-table) {
+        & tr:nth-child(even) {
+            background-color: var(--table-row-even-bg-color, #eff5f262);
+        }
+        & tr:nth-child(odd) {
+            background-color: var(--table-row-odd-bg-color, #ffffff);
+        }
+    }
+
+    hr {
+        position: relative;
+        margin: 1.2rem auto;
+        border: none;
+        background-color: #2f845e;
+        height: 2.5px;
+        width: 1024px !important;
+        opacity: 0.8;
+        border-radius: 1.75px;
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    #write {
+        max-width: 1024px;
+    }
+
+    hr {
+        position: relative;
+        margin: 2rem auto;
+        border: none;
+        background-color: #2f845e;
+        height: 3px;
+        opacity: 0.8;
+        border-radius: 1.5px;
+    }
+
+    .md-fences:hover {
+        animation: none;
+    }
+}
+
+@media only screen and (min-width: 1800px) {
+    #write {
+        max-width: 1200px;
+    }
+
+    hr {
+        position: relative;
+        margin: 2rem auto;
+        border: none;
+        background-color: #2f845e;
+        height: 3px;
+        opacity: 0.8;
+        border-radius: 1.5px;
+    }
+
+    .md-fences:hover {
+        animation: none;
+    }
+}
+
+html {
+    font-size: 17px;
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+<style type='text/css'  id="style-mac-print"> @media print { @page {margin: 0 0 0 0;} body.typora-export {padding-left: 0; padding-right: 0;} #write {padding:0;}}</style>
+
+<title>人体动态智能解码引擎：全栈式体育视觉技术中枢 白皮书</title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='人体动态智能解码引擎全栈式体育视觉技术中枢'><span>人体动态智能解码引擎：全栈式体育视觉技术中枢</span></h1><p><em><span>“人体动态智能解码引擎”技术白皮书 ---- 算法定制、软硬件一体化部署、行业落地案例与商业化路径。</span></em><span> </span></p><hr /><h2 id='一执行摘要'><span>一、执行摘要</span></h2><p><span>	</span><span>我们将连续的人体动态序列压缩为可度量的“行为代码”，让教练、医生与科研人员用数据驱动决策，从技术动作到战术决策、从术后康复到智能陪练，一套系统打通训练—评估—优化全闭环。提供“一站式体育视觉智能化解决方案”——从视频/传感器数据采集、姿态与三维重建、动作时序定位到战术/生物力学分析与康复评估，覆盖算法研发、数据标注、硬件选型与现场部署、运维与商业落地。系统可按需定制：青训自动评分、精英队技战术量化、场馆智慧运营、医院康复量化等。技术基于多模态融合、少样本自适应与边缘实时推理，兼顾精度、鲁棒性与可扩展性。 </span></p><p><img src="imgs/6AE705D9-A8B1-49B9-A3F8-1269B74B7F49_1_102_o.jpeg" alt="6AE705D9-A8B1-49B9-A3F8-1269B74B7F49_1_102_o"></p><ul><li><p><span>体育竞技：运动员生物力学分析、战术模拟沙盘、比赛数据自动化、虚拟训练场建设  </span></p></li><li><p><span>健康医疗：康复动作量化评估、步态障碍诊断、老年跌倒预警、术后恢复监测  </span></p></li><li><p><span>影视工业：无标记点动捕、高保真数字人驱动、武术动作库生成  </span></p></li><li><p><span>工业安全：作业姿势评分、重物搬运规范检测、疲劳状态识别  </span></p></li><li><p><span>智能硬件：运动手表动作指导、AR眼镜训练辅助、智能健身镜实时纠错</span></p></li></ul><hr /><h2 id='二价值主张'><span>二、价值主张</span></h2><ol start='' ><li><p><strong><span>端到端全栈能力</span></strong><span>：从标注工具、模型训练、嵌入式/云部署到教练端/医生端可视化仪表盘一气呵成。 </span></p></li><li><p><strong><span>高精度、低延迟</span></strong><span>：支持Jetson/骁龙等边缘平台实时推理（场景：训练场即时反馈；比赛记录离线高精度分析）。 </span></p></li><li><p><strong><span>多模态 + 少样本适配</span></strong><span>：RGB、IMU、力台、表面肌电融合；元学习/少样本模块实现快速适配新动作或新运动项目。 </span></p></li><li><p><strong><span>行业化交付能力</span></strong><span>：面向体育、康复、影视、安防等多行业的可定制产品线与商业模式（SaaS / 硬件+服务）。 </span></p></li></ol><hr /><h2 id='三核心技术全景覆盖'><span>三、核心技术全景覆盖</span></h2><h3 id='1-人体姿态分析体系'><span>1) 人体姿态分析体系</span></h3><ul><li><p><span>基础感知层：2D姿态估计包括OpenPose、HRNet、RTMPose的单人与多人关键点检测；3D姿态重建涵盖VideoPose3D、跨目相机标定及光学动捕替代方案；特殊部位解析支持手部21点检测、面部微表情捕捉、足部压力分布分析。</span></p></li><li><p><span>高级建模层：人体网格恢复采用SMPL/SMPL-X模型优化；运动学解算实现正逆向关节角度计算与肌肉群激活模拟；扩展能力支持动物骨骼分析如马术步态、游泳鱼类动作捕捉。</span></p></li></ul><p><img src="imgs/C8A03238-016B-4CF5-99A4-999AA4D391B8_1_102_o.jpeg" alt="C8A03238-016B-4CF5-99A4-999AA4D391B8_1_102_o"></p><video src="videos/result.mov" controls=""></video><h3 id='2-动作理解技术栈'><span>2) 动作理解技术栈</span></h3><ul><li><p><span>动作识别：基于TSN、ResNet3D、LSTM时序建模的动作分类体系  </span></p></li><li><p><span>细粒度动作检测：采用BMN、ActionFormer分层定位框架的帧级动作起止、击球瞬间、摔跤抱摔时序等</span></p></li><li><p><span>实时行为分析：YOWO与SlowFast轻量化模型实现的违规动作实时报警  </span></p></li><li><p><span>行为编码器： 将无限可能的动作映射到有限的符号空间，实现“动作-文本”的跨模态对齐</span></p></li><li><p><span>异常行为识别：自编码器重建结合时空异常评分的运动损伤预警，人员动线追踪与热力图生成 → 可疑徘徊行为检测 → 特定区域入侵预警</span></p></li><li><p><span>交互行为理解：注意力机制与图神经网络驱动的球类双人配合分析  </span></p></li><li><p><span>生成式动作引擎： 根据语言指令或行为代码，生成高度逼真且物理合理的人体动作序列</span></p></li></ul><p><img src="imgs/45CF2738-55DA-4C97-B2FC-A32089C6C33B.png" alt="45CF2738-55DA-4C97-B2FC-A32089C6C33B"></p><h3 id='3-竞技体育专项技术'><span>3) 竞技体育专项技术</span></h3><ul><li><p><span>运动员分析：ReID跨镜跟踪与遮挡场景ID保持技术</span></p></li><li><p><span>生物力学：关节角速度、地面反作用力估计、负荷累积与康复评估（对接OpenSim）</span></p></li><li><p><span>战术智能系统：阵型热力图生成、传球网络图谱构建、篮球防守路径优化的对抗轨迹博弈模型  </span></p></li><li><p><span>动作科学化引擎：DTW动态时间规整的3D轨迹差异可视化；冠军动作复现技术提取关键帧特征与发力模式 </span></p></li></ul><p><img src="imgs/opensim.png" alt="opensim"></p><video src="videos/from skin to skeleton.mp4" controls=""></video><h3 id='4-战术与生物力学分析'><span>4) 战术与生物力学分析</span></h3><ul><li><p><span>战术：阵型热力图、传球/跑动网络、对抗轨迹分析（图神经网络）。 </span></p></li><li><p><span>运动员数字孪生： 无标记2D/3D姿态估计 → 生物力学建模 → 关节负荷与运动链效率分析</span></p></li><li><p><span>技术动作解构： 动作规范性实时评判 → 关键帧（如出手、蹬地）参数提取 → 与理想模型对比诊断</span></p></li><li><p><span>战术意图挖掘： 团队阵型动态识别 → 球员跑位与配合模式挖掘 → 对手战术习惯分析与预判</span></p></li></ul><video src="videos/352314175-263b4cd0-2185-4ed3-9be2-cf4d8f5bfa67.mp4" controls=""></video><h3 id='5-临床数字康复师'><span>5) 临床数字康复师</span></h3><ul><li><p><span>临床量表数字化： 自动化完成Berg平衡、FMA、TUGT等康复评定量表</span></p></li><li><p><span>异常步态分析： 步态周期分割 → 时空参数（步长、步频、对称性）计算 → 异常模式（如划圈、拖曳）识别</span></p></li><li><p><span>居家康复伴侣： 标准动作示范 → 实时动作规范性检测与语音提示 → 训练数据追踪与云端同步</span></p></li></ul><p><img src="imgs/sensors-17-00825-g001.png" alt="sensors-17-00825-g001"></p><h3 id='6-大模型agent-体系'><span>6) 大模型、Agent 体系</span></h3><p><span>将竞技体育视觉系统与大模型（LLM）、Agent 编排、知识图谱与检索式问答（RAG）结合，目标是把“行为代码 + 测量指标”转化为可交互的知识服务，使教练、康复师与科研人员能用自然语言查询、复盘、生成训练处方与自动化决策脚本。</span></p><p><img src="imgs/archtecture.jpg" alt="archtecture"></p><ul><li><p><strong><span>语义检索与 RAG（Retrieval-Augmented Generation）</span></strong></p><ul><li><p><span>功能：把行为代码、比赛/训练日志、专家文档、科研论文与规则化指标（如 ROM、Q-angle）做统一索引，支持基于上下文的精确检索与生成式回答。</span></p></li><li><p><span>关键组件：文本/多模态嵌入器（CLIP、Qwen3-VL）、向量数据库（Milvus/Weaviate/Pinecone）、检索器（ANN+re-ranking）、生成器（大语言模型）。</span></p></li><li><p><span>实现要点：对视觉派生的短向量（行为代码、轨迹指纹）与文本描述做联合嵌入；检索候选用 lightweight re-ranker（交叉注意力）再交给 LLM 生成带出处的答案（source attribution）。</span></p></li></ul></li></ul><p><img src="imgs/rag pipeline.png" alt="rag pipeline"></p><ul><li><p><strong><span>知识图谱（KG）与结构化运动知识库</span></strong></p></li><li><p><span>功能：把运动实体（运动员、动作类型、事件、伤病、训练计划、竞赛结果）与它们之间的关系结构化，支持图查询、推理与可视化。</span></p><ul><li><p><span>模式示例（核心节点/边）：</span></p><ul><li><p><code>Athlete</code><span>—[PERFORMS]→</span><code>BehaviorCode</code><span>；</span></p></li><li><p><code>BehaviorCode</code><span>—[ASSOCIATED_WITH]→</span><code>Metric</code><span>；</span><span>	</span></p></li><li><p><code>Injury</code><span>—[CAUSED_BY]→</span><code>BehaviorCode</code><span>；</span></p></li><li><p><code>Session</code><span>—[HAS_EVENT]→</span><code>Event</code><span>。</span></p></li></ul></li></ul></li><li><p><span>实现要点：用图 DB（Neo4j、TigerGraph）保存金标准关系；对从检测/分析管线生成的事实（事件 time, location, metric）以可溯源三元组写入 KG；KG 支持 SPARQL/gremlin 查询与子图检索。</span></p></li></ul><p><img src="imgs/kg.png" alt="kg"></p><ul><li><p><strong><span>多模态行为知识索引（Behavior Index）</span></strong></p><ul><li><p><span>功能：为行为代码与视觉片段建立可检索签名（fingerprint），支持“以行为找视频”与“以片段找相似动作”两类检索。</span></p></li><li><p><span>实现要点：对每个行为片段生成多通道特征向量（时序统计、光学流摘要、关键点谱系），用 PCA/LSH 做压缩并入向量 DB；同时保留原始时间戳以便回溯。</span></p></li></ul></li><li><p><strong><span>智能 Agent 层（动作/咨询/自动化 Agent）</span></strong></p><ul><li><p><span>功能：以 Agent 编排的方式把若干工具（检索、KG 查询、分析脚本、可视化、通知）串联，形成“会做事的大模型”。例如：教练问“谁的发球效率下降？建议的训练动作是什么？” — Agent 自动检索行为库、查询 KG、运行统计分析并生成训练建议 + 训练动作脚本。</span></p></li><li><p><span>关键能力（Tool set）：RAG Retriever、KG Query、Analytics Runner（Python snippets）、Visualization Tool（图表/视频片段拼接）、Scheduler/Notifier。</span></p></li><li><p><span>实现要点：采用 agent framework（LangChain-like 架构）实现工具接口，明确工具返回的 schema；对 agent 增加“回溯链”（provenance）以避免 hallucination。</span></p></li></ul></li></ul><p><img src="imgs/ai agent.png" alt="ai agent" style="zoom:30%;" /></p><ul><li><p><strong><span>跨模态对齐：Behavior ↔ Text（行为-文本对齐器）</span></strong></p><ul><li><p><span>功能：把离散的行为代码映射到可读文本与结构化建议（动作描述、训练处方、风险提示），支持“行为 → 文本”与“文本 → 行为检索”双向映射。</span></p></li><li><p><span>实现要点：采用 contrastive 学习和对比微调（行为片段 embedding 与文本 prompt embedding 对齐）；构建行为全集（token vocabulary），在 LLM 提示中使用这些 token 做约束生成（constrained decoding）。</span></p></li></ul></li><li><p><strong><span>解释性 QA 与决策支持（Coach/Clinician Assistant）</span></strong></p><ul><li><p><span>功能：基于 RAG+KG+LLM 提供可证实的问答，回答示例包括“某球员近 10 次发球的平均拍面偏差是多少？为什么会导致失误？”并给出可行训练项。</span></p></li><li><p><span>实现要点：回答中必须附上证据片段（视频帧ID、session id、metric snapshot）并给出置信区间；采用二阶段生成：first-pass for facts（retrieve &amp; extract），second-pass for narrative（LLM）。</span></p></li></ul></li><li><p><strong><span>少样本自适应与在线微调（Few-shot / On-device Adaptation）</span></strong></p><ul><li><p><span>功能：LLM 与视觉模型在新队伍/新风格/新器械上快速自适应（少量示例），保证服务的可扩展性。</span></p></li><li><p><span>实现要点：使用 prompt-tuning / LoRA 对 LLM 做轻量适配，用 adapter 或少量梯度步骤对检测/行为编码器做在线微调；保留 replay buffer 防止灾难遗忘。</span></p></li></ul></li><li><p><strong><span>治理、可解释性与不确定性控制</span></strong></p><ul><li><p><span>功能：防止 LLM 幻觉（hallucination），对自动建议做溯源与置信度标注，为临床/训练决策提供可审计证据。</span></p></li><li><p><span>实现要点：所有生成的结论附上原始证据（帧ID / KG triple /检索片段），对关键陈述使用 fact-check module（交叉检索证据）；对高风险建议触发“人工在环”流程。</span></p></li></ul></li></ul><h3 id='7-具身智能与人形机器人'><span>7) 具身智能与人形机器人</span></h3><ul><li><p><strong><span>动作到控制映射：行为代码驱动的机器人控制策略库</span></strong>
+<span>将运动员行为代码（Behavior Codes）映射为可执行的机器人控制原语（motor primitives），支持跑跳投接等多类型动作的低维参数化表达，构建“体育动作 → 机器人控制”的跨域桥梁。</span></p></li></ul><video src="videos/output.mp4" controls=""></video><video src="videos/unitree_g1_dance_out_wham_seq0_smplx.mp4" controls=""></video><ul><li><p><strong><span>物理一致性模仿学习：基于Diffusion Policy与RLHF的运动技能迁移</span></strong>
+<span>通过高保真动作数据（姿态序列、力学指标、接触事件）训练具身策略模型，实现体育技能的动态特征捕捉与物理合理性约束，支持从视频 → 模型 → 机器人端的跨模态迁移。</span></p></li><li><p><strong><span>多模态感知融合：视觉/力觉/IMU协同的机器人运动理解模块</span></strong>
+<span>在机器人侧融合多种传感信号，实现对目标运动员动作的实时理解、模仿引导与危险行为规避，为复杂体育场景中的动作跟随、互动与协作提供稳定感知。</span></p></li><li><p><strong><span>运动任务规划：结合大模型的语义级体育任务分解</span></strong>
+<span>基于大语言模型的高层策略生成，实现“自然语言训练目标 → 机器人动作序列”的自动任务分解，用于智能陪练、场地巡检、装备管理等体育场景。</span></p></li><li><p><strong><span>动作生成与可控仿真：基于MPC与动力学仿真的可控体育动作生成器</span></strong>
+<span>通过 MPC、逆动力学与高保真仿真器（MuJoCo、Isaac Gym）生成可控、可调、可解释的机器人体育动作，实现反复可验证的对抗策略测试与训练手段模拟。</span></p></li><li><p><strong><span>人机交互与协作运动：安全边界建模与空间预测</span></strong>
+<span>基于运动轨迹预测与人机安全边界建模，支持机器人与运动员的安全协作，如引导训练、体位调整、辅助康复、示范动作与反复教学。</span></p></li><li><p><strong><span>反向验证体系：机器人复现 → 性能评价 → 训练建议闭环</span></strong>
+<span>用机器人执行标准化动作作为“标尺”，对运动员动作进行误差度量与可视化反馈，形成从数据采集 → 建模 → 机器人复现 → 误差评估 → 优化训练的完整闭环。</span></p></li></ul><hr /><h2 id='四创新技术融合设计'><span>四、创新技术融合设计</span></h2><h3 id='1多模态感知中枢'><span>1）多模态感知中枢</span></h3><ul><li><p><span>数据融合架构：RGB相机、IMU传感器、力台数据通过时空特征对齐构建生物力学数字孪生体  </span></p></li><li><p><span>硬件适配方案：专业级支持Vicon光学系统+表面肌电仪；轻量化方案兼容手机视频+可穿戴惯性传感器  </span></p></li></ul><p><img src="imgs/walk cam07.jpg" alt="walk cam07"></p><h3 id='2智能学习范式突破'><span>2）智能学习范式突破</span></h3><ul><li><p><span>少样本适配：元学习动作编码器实现5样本新动作建模（如武术套路快速录入）  </span></p></li><li><p><span>零样本迁移：跨项目知识迁移（篮球切入→足球突破）；无监督异常检测识别未知跌倒动作  </span></p></li><li><p><span>自适应优化：生成个性化动作评估模型；增强雨天/强光等环境干扰鲁棒性</span></p></li></ul><hr /><h2 id='五全场景解决方案'><span>五、全场景解决方案</span></h2><h3 id='1训练科学化'><span>1）训练科学化</span></h3><ul><li><p><span>动作标准度评估：高尔夫挥杆轨迹偏差分析、游泳划水角度量化  </span></p></li><li><p><span>虚拟训练场：NeRF生成对抗场景、强化学习智能陪练系统  </span></p></li><li><p><span>负荷管理：跳跃次数统计与冲刺距离累积计算  </span></p></li></ul><h3 id='2比赛智能化'><span>2）比赛智能化</span></h3><ul><li><p><span>自动化赛事记录：射门/得分/犯规等关键事件标记；实时越位线生成  </span></p></li><li><p><span>战术决策支持：空当热力图动态呈现；对手习惯动作库构建  </span></p></li></ul><h3 id='3健康防护体系'><span>3）健康防护体系</span></h3><ul><li><p><span>损伤预防：落地冲击力预警、关节负荷极限阈值设定  </span></p></li><li><p><span>康复量化：术后关节活动度追踪、步态对称性分析报告  </span></p></li></ul><hr /><h2 id='六技术交付体系'><span>六、技术交付体系</span></h2><h3 id='1算法开发能力'><span>1）算法开发能力</span></h3><ul><li><p><span>全生命周期支持：数据标注、模型选型、训练优化、嵌入式部署全流程覆盖  </span></p></li><li><p><span>专项加速技术：TensorRT模型量化、OpenVINO异构计算、Jetson平台&gt;60FPS实时推理  </span></p></li></ul><h3 id='2工程化落地保障'><span>2）工程化落地保障</span></h3><ul><li><p><span>多端部署方案：  </span></p><ul><li><p><span>边缘计算（Jetson AGX Orin支持1080P@30FPS）  </span></p></li><li><p><span>移动端（骁龙8Gen3实现720P@25FPS）  </span></p></li><li><p><span>云端分析（A100集群处理千路视频流）  </span></p></li></ul></li><li><p><span>系统级输出：  </span></p><ul><li><p><span>Python SDK提供sports_analytics(action=&quot;detect&quot;)接口  </span></p></li><li><p><span>C++推理引擎满足低延迟比赛需求  </span></p></li><li><p><span>Unity/Maya插件对接影视动捕流程 </span></p></li></ul></li></ul><hr /><h2 id='七典型落地案例'><span>七、典型落地案例</span></h2><h3 id='案例a智能跳远运动分析系统单目-4k160fps高帧率高分辨率'><span>案例A：智能跳远运动分析系统（单目 4K@160fps，高帧率、高分辨率）</span></h3><p><strong><span>目标</span></strong><span>：用单目高速视觉精确捕捉助跑、起跳、滞空与落地全过程，自动提取并计算 74 项运动学指标，为教练提供可操作的技术改进建议与训练处方。</span></p><p><strong><span>架构</span></strong><span>：摄像头采集 → 视频预处理（去畸变/ROI/帧同步）→ 目标检测与跟踪 → 高精度 2D 姿态估计 → 关键帧（foot-strike / take-off / landing）捕捉 → 时空骨骼滤波与插值 → 运动学/动力学参数计算 → 报告与可视化（时序曲线、热力图、分步对比）。</span></p><p><img src="imgs/A59E70FF-7B34-4CFB-9C64-3D06C99E098A_1_105_c.jpeg" alt="A59E70FF-7B34-4CFB-9C64-3D06C99E098A_1_105_c"></p><p><strong><span>关键技术点与实现细节</span></strong><span>：</span></p><ul><li><p><strong><span>相机与采样</span></strong><span>：单目 4K（3840×2160）@160fps；使用全局快门摄像头以避免滚动快门伪影。ROI 预先裁切以减小计算量，关键帧保持原始分辨率用于细节测量。</span></p></li><li><p><strong><span>检测与跟踪</span></strong><span>：基于 RTMDet/YOLOX 的轻量检测器（裁剪到人身边界框），Fuse-Tracker 进行短时重识别，保证每次试跳身份稳定。</span></p></li><li><p><strong><span>高精度 2D 姿态估计</span></strong><span>：采用 ViTPose/HRNet 切换策略：平常训练/实时采用轻量 ViTPose-Lite，关键帧使用高精度 HRNet + 模糊去噪后处理。关键点数扩展（常规关节 + 足底接触点 +鞋跟/鞋尖标注）。</span></p></li><li><p><strong><span>关键帧检测</span></strong><span>：融合骨架速度、角速度突变与光流能量的多模态判据检测 foot-strike、take-off、peak-height、landing。 具体做法：对脚踝速度取一阶导数并结合垂直中心质量（COM）曲线做双门限判断以定位瞬时事件。</span></p></li><li><p><strong><span>时空滤波与无量纲归一</span></strong><span>：Kalman + 双向滤波，结合人体比例归一化（相对于身高或骨盆-颈距）以消除尺度问题。</span></p></li><li><p><strong><span>运动学量算</span></strong><span>：基于关节位置计算关节角度、角速度、角加速度；使用逆动力学简化模型估计关节力矩与下肢功率（在无力台情况下为估计值，标注为“估计”）。</span></p></li><li><p><strong><span>74 项指标体系</span></strong><span>：</span></p><ul><li><p><span>助跑阶段（每一步）：步长、步频、步态相位比、每步垂直 COM 峰值、踏地时间、支撑时间、摆动时间。</span></p></li><li><p><span>起跳 / 助蹬：跑速衔接角度、膝/踝伸展角速度（peak）、蹬伸速度（m/s）、起跳角、起跳点相对板边误差。</span></p></li><li><p><span>滞空/落地：重心最高点、飞行时间、落地冲击率、膝弯曲吸能时间。</span></p></li><li><p><span>对称性与稳定性指标：左右摆幅差、力量输出对比、单脚支撑稳定性。</span></p></li></ul></li><li><p><strong><span>关键帧图像级度量</span></strong><span>：基于高分辨率关键帧计算鞋面与跑道接触位置，结合畸变校正可达到 &lt; ±2cm 的落板横向估计（视入射角与镜头畸变校正精度）。</span></p></li><li><p><strong><span>自动报告</span></strong><span>：每次试跳自动生成单跳与分步报告（PDF + 可视化网页），包含：时间序列曲线、关键帧叠加图、74 指标表、训练建议（教练可自定义阈值模板）。</span></p></li></ul><p><strong><span>验收指标</span></strong></p><ul><li><p><span>关键事件定位误差 ≤ ±6 帧（160fps 下 ≈ ±0.0375s）</span></p></li><li><p><span>关节角度绝对误差 ≤ 3°（关键帧）</span></p></li><li><p><span>助跑步长测量误差 ≤ ±3%（对比激光测距或地面标尺）</span></p></li><li><p><span>系统端到端延迟（实时模式） ≤ 200ms（含渲染）</span></p></li></ul><p><strong><span>核心创新点</span></strong></p><ol start='' ><li><p><strong><span>单目高帧率下的精细脚步分辨方案</span></strong><span>：通过足部多关键点+光流联合判据实现逐步步态断点检测，而非仅用速度阈值。</span></p></li><li><p><strong><span>运动学指标可追溯性</span></strong><span>：所有指标都可回溯到“原始关节点-关键帧”，便于教练图像驱动教学。</span></p></li><li><p><strong><span>事件级异常检测引擎</span></strong><span>：自动识别“技术瞬间偏离”并给出具体可量化训练动作（非模糊建议）。</span></p></li></ol><hr /><h3 id='案例b网球技术战术量化分析系统多目姿态--球轨迹--战术层'><span>案例B：网球技术战术量化分析系统（多目姿态 + 球轨迹 + 战术层）</span></h3><p><strong><span>目标</span></strong><span>：对比赛/训练中双方球员与球的时空关系、技战术动作做高精度量化与可视化，为教练提供战术洞察与技术优化建议。</span></p><p><strong><span>架构</span></strong><span>：多目摄像头（场边与天顶）同步采集 → 人球检测与跟踪 → 双人姿态估计（时序关联）→ 网球 3D 轨迹重建（弹道拟合 + 旋转估计）→ 细粒度动作识别（击球类型）→ 落点/出界/擦网判断 → 战术模块（线路热力、得分模式、回合构成）。</span></p><video src="videos/output_videoplayback-9.MP4" controls=""></video><p><strong><span>关键技术与实现细节</span></strong><span>：</span></p><ul><li><p><strong><span>多目同步与标定</span></strong><span>：使用硬件帧同步（PTP 或 genlock）或时间戳校准；场景标定采用地面标尺+线段自动检测提升线识别精度。摄像头布置兼顾覆盖与冗余（两侧 + 高位）。</span></p></li><li><p><strong><span>人球联合跟踪</span></strong><span>：球体小且快速，采用两阶段策略：帧间高感度球检测（基于小目标增强的 YOLO / RetinaNet），结合卡尔曼与多模型运动学（匀加速+抛物轨迹）做短期补帧。对遮挡（网、球员）采用轨迹补全与概率采样。</span></p></li><li><p><strong><span>网球旋转估计</span></strong><span>：在高分辨率视角下，利用球表纹理与时序子像素偏移估计旋转轴与转速（结合光流与表面纹理模板匹配）。旋转信息可用于区分上旋/下旋/侧旋。</span></p></li><li><p><strong><span>姿态与动作识别</span></strong><span>：双方姿态序列输入骨架 + 图像补充（球拍局部patch）到多分支网络 → ST-GCN / TimeSformer 混合模型对细粒度击球类别做分类（正手、反手、切削、高压、截击、发球等）。球拍角度与拍面速度从手腕、肘、肩轨迹估算并与球点时间对齐。</span></p><p><img src="/Users/zhaosilei/Downloads/video_125_timeline.PNG" alt="video_125_timeline"></p></li><li><p><strong><span>落点判断与球场线识别</span></strong><span>：线检测采用 Hough + 神经网络细化；基于多视角三角测量求出球落点并判定是否落在界内；对擦网、擦边利用高速连帧与深度提示判断接触瞬间。</span></p></li><li><p><strong><span>战术引擎</span></strong><span>：基于回合分割得到发球方/接发方序列，构建回合级事件图（节点：击球类型、落点、得分结果），应用图统计或图神经网络识别常见战术模式（如“发球上网成功率”、“底线拉锯得分率”）。</span></p></li></ul><video src="videos/tennis_web_teaser_small.mp4" controls=""></video><p><strong><span>验收指标</span></strong></p><ul><li><p><span>球落点定位误差 ≤ 10cm（在覆盖视角良好情形）</span></p></li><li><p><span>击球类型准确率 ≥ 94%（细粒度分类）</span></p></li><li><p><span>旋转分类（上/侧/下）准确率 ≥ 90%（在高分辨率角度）</span></p></li><li><p><span>系统延迟（回合结束生成初步战术报告） ≤ 5s（离线回放模式可即时）</span></p></li></ul><p><strong><span>核心差异化/创新</span></strong></p><ol start='' ><li><p><strong><span>人—球耦合识别</span></strong><span>：将球拍局部 patch 与骨架融合而非纯骨架输入，极大提升短时动作区分能力（如切削 vs 平击）。</span></p></li><li><p><strong><span>回合图谱化</span></strong><span>：把比赛转化为图数据结构，能做跨比赛的战术模式挖掘（可用于对手画像）。</span></p></li><li><p><strong><span>旋转可视化</span></strong><span>：不仅分类旋转，还给出旋转轴方向与估计转速，辅助教练调整技术细节（如上旋峰值时刻与拍面角关系）。</span></p></li></ol><hr /><h3 id='案例c静态体姿评估系统多角度多维度'><span>案例C：静态体姿评估系统（多角度、多维度）</span></h3><p><strong><span>目标</span></strong><span>：为医疗/康复/体能评估提供一套非接触式、可重复、可量化的体姿与肌骨健康评估工具箱，涵盖静态与慢速动态姿势。</span></p><p><strong><span>功能清单</span></strong><span>：</span></p><ol start='' ><li><p><span>自动识别 25 个关节点与肌肉群显示。</span></p></li><li><p><span>关节活动范围（ROM）自动化输出、肌肉紧张度估计（基于纹理 &amp; 姿态偏移的代理量）。</span></p></li><li><p><span>脊柱曲度与侧弯曲线可视化（结合侧面/正面多视角重建）。</span></p></li><li><p><span>专项测试：亚当测试（脊柱旋转）、FHP、PCMT、Q 角分析等。</span></p></li><li><p><span>足部纵横弓与内外翻判定，骨盆倾斜角度精确测量。</span></p></li><li><p><span>综合评分与偏差定位（具备分部截图 + 标注式建议）。</span></p></li></ol><p><img src="imgs/78FA536F-87FE-4981-8887-D4E906D06615_1_105_c.jpeg" alt="78FA536F-87FE-4981-8887-D4E906D06615_1_105_c"></p><p><img src="imgs/90E29460-5F3D-4D51-A3A8-0423476F72EC_1_105_c.jpeg" alt="90E29460-5F3D-4D51-A3A8-0423476F72EC_1_105_c"></p><p><strong><span>关键技术点</span></strong></p><ul><li><p><strong><span>多角度采集</span></strong><span>：正侧背三视角摄像头（最低 2 台深度或结构光相机可选），保证脊柱与骨盆的 3D 重建精度。</span></p></li><li><p><strong><span>带纹理分析的肌肉紧张度估计</span></strong><span>：通过高分辨率正面图的皮肤表面细微纹理与实时肌肉形变（与静态姿势模板差异）估计可能的肌肉痉挛/紧张迹象（作为提示而非医学诊断）。</span></p></li><li><p><strong><span>脊柱与骨盆建模</span></strong><span>：侧面视角拟合脊柱曲线（Cobb 角近似输出），采用多视角 2D 关键点映射到拟合的脊柱中轴线并输出曲率、倾斜与侧弯度。</span></p></li><li><p><strong><span>关节 ROM</span></strong><span>：通过受控动作（如患者抬臂到极限）拍摄，自动测量运动幅度并与年龄/性别/同类群体建立统计基线。</span></p></li><li><p><strong><span>标准化评分体系</span></strong><span>：结合 FHP、Q-angle、骨盆倾斜、肩高差等多项指标融合生成“姿态健康分”，并输出以图示方式标注的偏差热区。</span></p></li></ul><p><strong><span>验收与合规</span></strong></p><ul><li><p><span>关节 ROM 估计误差 ≤ ±5°（对比 goniometer）</span></p></li><li><p><span>Cobb 角估计误差 ≤ ±3°（与医学影像参考）</span></p></li><li><p><span>提示性质的“肌肉紧张度”仅作为辅助指标，并在报告显著标注不是临床诊断</span></p></li></ul><p><strong><span>创新点</span></strong></p><ol start='' ><li><p><strong><span>多维度融合</span></strong><span>：把纯视觉的关节角度测量和纹理/形态学指标结合，提供更丰富的“肌肉状态代理量”。</span></p></li><li><p><strong><span>临床友好输出</span></strong><span>：直接生成可嵌入电子病历的结构化报告（含时序趋势），便于随访与疗效评估。</span></p></li><li><p><strong><span>可配置的医疗级审查流程</span></strong><span>：默认“提示—复核—记录”流程，保证医疗合规。</span></p></li></ol><hr /><h3 id='案例d高尔夫智能-ai-教练双目-1080p120fps同步毫米级标定'><span>案例D：高尔夫智能 AI 教练（双目 1080p@120fps，同步、毫米级标定）</span></h3><p><strong><span>架构</span></strong><span>：双路 1080P@120fps、张正友标定、职业样本库 1500+标准动作库、rtmdet + rtmpose 实时定位（10ms/帧）、motionBERT 3D 姿态（MPJPE 6.2px@1080P）、八阶段挥杆分割、动作阶段识别 98.7%、27 项量化指标。</span></p><p><strong><span>关键技术点</span></strong></p><ul><li><p><strong><span>双目标定精度控制</span></strong><span>：采用张正友棋盘格多视角标定 + 非线性重投影优化（bundle adjustment），并在场地内放置 3 个标定点做持续标定监测，达到重投影误差 &lt; 1px。</span></p></li><li><p><strong><span>实时人机估计链路</span></strong><span>：RTMDet（检测）→ RTMPose（2D）→ 双目三角并行至 3D 初估→ motionBERT 用时序上下文校正 3D（用于消除单帧噪声与尺度抖动）。</span></p></li><li><p><strong><span>八阶段分割</span></strong><span>：预定义阶段：Address → Takeaway → Top → Downswing_Start → Impact → Follow-through → Finish → Reset。基于 MobileNetV2-LSTM 融合杆头速度/重心/扭矩特征进行分割与阶段滚动判定。</span></p></li><li><p><strong><span>多模态评估引擎</span></strong><span>：</span></p><ul><li><p><span>时间对齐采用 DTW 做关节轨迹匹配；</span></p></li><li><p><span>运动学偏差计算（髋旋转角误差等）基于空间刚体变换对齐；</span></p></li><li><p><span>可视化输出包括三维差异热力图、杆头速度曲线、节段建议。</span></p></li></ul></li><li><p><strong><span>动作图谱库</span></strong><span>：职业样本库 1500+ 动作均经专家标注（阶段边界、关键瞬间、评分标签），建立多尺度聚类与检索索引，供相似动作检索与对比。</span></p></li><li><p><strong><span>性能优化</span></strong><span>：核心推理部署使用 TensorRT / ONNXRuntime，双目同步后端做并行计算以保证 ≤10ms/帧（仅检测+2D推理），完整链路延迟在 60–120ms 之间取决于是否启用 motionBERT 上下文校正。</span></p></li></ul><p><img src="imgs/686CF810-983C-4DAD-B4D9-5B2CA1BA08A9_1_105_c.jpeg" alt="686CF810-983C-4DAD-B4D9-5B2CA1BA08A9_1_105_c"></p><p><img src="imgs/47D65EE3-D32F-469D-A7AA-F9858A55D9B4_1_105_c.jpeg" alt="47D65EE3-D32F-469D-A7AA-F9858A55D9B4_1_105_c"></p><p><strong><span>指标与交付</span></strong></p><ul><li><p><strong><span>精度</span></strong><span>：MPJPE 6.2px（1080p），阶段识别准确率 98.7%（内部验证）。</span></p></li><li><p><strong><span>报告</span></strong><span>：27 项指标（包括杆面角、杆头峰值速度、髋旋转角、肩旋转角、下肢功率占比等），并给出训练建议与练习模块。</span></p></li><li><p><strong><span>交付物</span></strong><span>：实时教练端 UI、服役级边缘箱（双摄同步模块）、职业动作库接口、离线分析工具。</span></p></li></ul><p><strong><span>差异化与创新</span></strong></p><ul><li><p><strong><span>毫米级双目对齐</span></strong><span>：在消费级视觉系统中实现近专业测量精度，利于高端俱乐部与教学机构使用。</span></p></li><li><p><strong><span>stage-aware feedback</span></strong><span>：按挥杆阶段给出细粒度训练建议，而不仅是事后评分。</span></p></li><li><p><strong><span>可扩展性</span></strong><span>：动作库可动态扩容并支持在线学习（在获得授权数据后可做增量微调）。</span></p></li></ul><hr /><h3 id='案例-e单目视觉动作捕捉-app可导出-fbx--bvh--pkl--mesh-视频'><span>案例 E：单目视觉动作捕捉 App（可导出 FBX / BVH / PKL / Mesh 视频）</span></h3><p><strong><span>目标</span></strong><span>：用单台相机捕捉高保真三维人体动作并导出标准动画与数据格式，便于与 Blender、Maya 等三维建模/动画软件无缝对接，实现从实拍到可编辑动画的高效流水线。</span></p><p><img src="imgs/截图 2025-11-10 15-22-49.png" alt="截图 2025-11-10 15-22-49"></p><p><strong><span>流程与技术亮点</span></strong></p><ul><li><p><strong><span>视频预处理</span></strong><span>：单目视频去畸变、人体检测与帧级关键点估计，产生鲁棒的 2D 关键点序列与置信度。</span></p></li><li><p><strong><span>时序三维回归</span></strong><span>：基于短时序窗口的时序回归网络恢复相对尺度的 3D 骨架轨迹，结合先验人体运动库与运动学正则化抑制抖动与深度翻转。</span></p></li><li><p><strong><span>轨迹优化与骨骼约束</span></strong><span>：对初步回归结果施加逆/正运动学约束（骨长一致性、关节极限、接触稳定性），输出可驱动动画的稳定骨架曲线。</span></p></li><li><p><strong><span>网格重建与皮肤绑定</span></strong><span>：生成带重建网格的短视频（带纹理投影可选），并将骨骼权重映射到标准绑定（T-pose 校正），实现一键皮肤绑定导出。</span></p></li><li><p><strong><span>多格式导出</span></strong><span>：直接导出 FBX（带骨骼与蒙皮）、BVH（骨骼运动）、PKL（原始关键点/骨架序列）与 mesh 视频（MP4/GLTF）供后续编辑、渲染与物理模拟使用。</span></p></li><li><p><strong><span>Blender 对接注意点</span></strong><span>：提供标准骨骼命名与映射表、T-pose 校准脚本与批量导入示例，保证动作在目标软件上零或极少手工调整。</span></p></li><li><p><strong><span>性能与可用性</span></strong><span>：支持离线批处理与近实时模式（GPU 加速）；提供置信度带与误差提示，便于动画师或技术导演选择需人工校正的片段。</span></p></li></ul><p><strong><span>落地价值</span></strong><span>：将普通视频直接转为可编辑的三维动画资产，显著降低动作捕捉设备门槛，适用于运动动作分析、教学演示、影视/游戏动作原型与快速可视化。</span></p><hr /><h3 id='案例f高精度武术套路难度动作识别系统finewushu-数据集'><span>案例F：高精度武术套路难度动作识别系统（FineWushu 数据集）</span></h3><p><strong><span>目标</span></strong><span>：实现武术套路中极细粒度动作识别与高准确率评分，支撑评分、裁判辅助与训练分析。</span></p><p><strong><span>核心技术</span></strong></p><ul><li><p><strong><span>三阶段框架</span></strong><span>：YOLOX（检测）→ ViTPose（高精度 2D 关键点）→ PoseC3D+CBAM（时空骨架 + 通道注意力）识别。</span></p></li><li><p><strong><span>FineWushu 数据集</span></strong><span>：从零构建、总量 196GB，细粒度标签到 17 关键点时序细分（例如 旋风脚 720° 单独分段），含多光照、复杂背景与多人场景。</span></p></li><li><p><strong><span>时序增强</span></strong><span>：在 PoseC3D 中引入 CBAM 模块后增强空间/通道注意力，专门强化极短时动态特征（如翻腾瞬间）对判别的贡献。</span></p></li><li><p><strong><span>训练策略</span></strong><span>：结合对比学习提升类内差异性判别、使用时序数据增强（速度缩放、随机丢帧）来提升对节奏变化的鲁棒性。</span></p></li></ul><p><img src="imgs/91F8A24B-2838-43B9-8CDD-3612A8199F0E_1_105_c.jpeg" alt="91F8A24B-2838-43B9-8CDD-3612A8199F0E_1_105_c"></p><p><strong><span>性能与工程细节</span></strong></p><ul><li><p><strong><span>识别准确率</span></strong><span>：在独立测试集上 99.84%，并且在多视角下保持较高稳定性（多摄像头投票机制）。</span></p></li><li><p><strong><span>可解释性</span></strong><span>：输出每个识别结果的关键帧热力图（显示哪些关节点为判别依据），便于裁判审查与训练修正。</span></p></li><li><p><strong><span>实时/离线模式</span></strong><span>：离线用于正式评分与录像回放，实时用于训练纠正与动作提醒（有一定延时容忍）。</span></p></li></ul><p><strong><span>创新点与价值</span></strong></p><ol start='' ><li><p><strong><span>大规模细粒度数据集</span></strong><span>（FineWushu）为模型泛化奠基，解决动作内差异大问题。</span></p></li><li><p><strong><span>Attention-enhanced PoseC3D</span></strong><span>：在复杂动作分离上更有辨识力，特别对高难度空翻与多轴旋转动作效果显著。</span></p></li><li><p><strong><span>裁判辅助工具</span></strong><span>：能把黑匣子化的判定用可视化证据（关键帧/关节角度/着地点）解释。</span></p></li></ol><hr /><h3 id='案例g竞技体育行业级多模态数据集构建8-大类42-细分项目'><span>案例G：竞技体育行业级多模态数据集构建（8 大类、42 细分项目）</span></h3><p><strong><span>目标</span></strong><span>：构建一个覆盖广泛、标注深度高、支持多任务学习的行业级数据资产，支撑动作识别、时序定位、交互行为分析与生物力学研究。</span></p><p><strong><span>数据集范围与设计原则</span></strong></p><ul><li><p><span>涵盖体操、武术、对抗类、球类、速度类、抛掷类、冬季运动与水上项目等 8 大类 42 项目。</span></p></li><li><p><strong><span>差异化标注体系</span></strong><span>：为不同项目设计专属标签方案（如武术 17 级细粒度、对抗类双人骨架交互、球类三元关系）。</span></p></li><li><p><strong><span>跨项目语义对齐</span></strong><span>：建立运动学特征映射（角动量、关节力矩等）作为语义桥梁，实现跨项目迁移学习。</span></p></li></ul><p><strong><span>数据量与质量</span></strong></p><ul><li><p><span>原始视频 2.1TB 清洗后，98 万帧关键动作标注、37 万条三维关节点轨迹。</span></p></li><li><p><span>多摄像头同步子集、IMU + 力台同步子集供动力学研究。</span></p></li><li><p><span>标注质量控制流程：候选标注 → 双标审查 → 教练/裁判复审 → 难例专家仲裁。</span></p></li></ul><p><strong><span>特色能力与用途</span></strong></p><ul><li><p><span>支持“跨项目动作语义对齐”，使模型能从例如跳远学到的下肢发力模式迁移到跳高/三级跳。</span></p></li><li><p><span>为学术/工业研究、模型预训练、benchmark 评测提供丰富样本与基线。</span></p></li></ul><p><strong><span>交付</span></strong></p><ul><li><p><span>数据字典 + 标注手册、质量报告、示例训练脚本、基线模型（提供权重与评测脚本）。</span></p></li></ul><hr /><h3 id='案例h跳水运动动作分析工具箱实时-3d-姿态自由视角'><span>案例H：跳水运动动作分析工具箱（实时 3D 姿态、自由视角）</span></h3><p><strong><span>目标</span></strong><span>：为跳水提供实时 3D 姿态重建、轨迹重建与自由视角时空定格，支持动作评分、完美落水判定与训练回放。</span></p><p><strong><span>关键技术要点</span></strong></p><ul><li><p><strong><span>多摄像头高帧率同步</span></strong><span>（推荐 240fps 或更高，低帧率难以捕捉翻转周期）。</span></p></li><li><p><strong><span>无标记 3D 重建</span></strong><span>：使用多视角稠密关键点匹配 + 时间一致性约束重建 3D 姿态（针对空翻期间的高速自旋采用惯性补偿策略）。</span></p></li><li><p><strong><span>自由视角渲染</span></strong><span>：重建三维网格/骨骼后生成任意视角渲染与慢动作重放（并可合成极慢的逐帧动画用于教学）。</span></p></li><li><p><strong><span>评分辅助</span></strong><span>：自动计算翻转次数、翻转速率、身体折叠角度、入水瞬间姿态（垂直度误差、进入水中角度）等关键评分指标。</span></p></li></ul><p><img src="imgs/0E8191B9-FF81-46BB-B6B7-9BA6CE1B993C.png" alt="0E8191B9-FF81-46BB-B6B7-9BA6CE1B993C"></p><p><strong><span>创新点</span></strong></p><ul><li><p><strong><span>自旋角动量保持检测</span></strong><span>：估计选手在翻转时的角动量分布，以检测是否存在动作节律上的漏洞。</span></p></li><li><p><strong><span>水花估计辅助</span></strong><span>：在入水后结合高帧率下方摄像头估计水花大小（作为入水质量的辅助证据）。</span></p></li></ul><hr /><h3 id='案例i太极拳动作分析对比评估系统套路分段与对齐'><span>案例I：太极拳动作分析对比评估系统（套路分段与对齐）</span></h3><p><strong><span>目标</span></strong><span>：为太极拳提供段落级动作分割、3D 重建（相对尺度）、细粒度对齐与训练建议，兼顾美学与功能性评估。</span></p><p><strong><span>流程与技术亮点</span></strong></p><ul><li><p><strong><span>目标检测与稳定身份跟踪</span></strong><span>：保证长序列中人体 ID 的稳定性，避免重置导致的对齐错位。</span></p></li><li><p><strong><span>2D → 3D 转换</span></strong><span>：单目重建输出“相对尺度”骨骼轨迹（以骨盆或身高归一），与标准动作做 DTW 对齐。</span></p></li><li><p><strong><span>动作分段</span></strong><span>：把套路切分为“二十四式”或更细的子段（可配置），分段依据动作模版匹配、关节角速度变化、连续关节约束与动作语义模板。</span></p></li><li><p><strong><span>对齐与误差定位</span></strong><span>：帧对帧相似度热图、偏差热区截图、左右对称性分析、关节角度误差分布并生成训练建议（例如肩外展不足建议的具体练习）。</span></p></li><li><p><strong><span>平衡与稳定性分析</span></strong><span>：估算 COM 横向偏移（相对身高比例），给出平衡训练处方。</span></p></li><li><p><strong><span>可视化</span></strong><span>：热力图、误差直方图、时间对齐甘特图、建议清单。</span></p></li></ul><p><img src="imgs/ED03818A-A147-406C-9607-5D0B6DFCF3D2_1_105_c.jpeg" alt="ED03818A-A147-406C-9607-5D0B6DFCF3D2_1_105_c"></p><p><img src="imgs/2870856E-78F3-4DC9-8177-DF16E28C7EEB_1_102_o.jpeg" alt="2870856E-78F3-4DC9-8177-DF16E28C7EEB_1_102_o"></p><p><strong><span>工程化交付</span></strong></p><ul><li><p><span>能生成分段级别的对齐报告并附带“动作修正清单”（分为呼吸、节奏、关节角度三类建议）。</span></p></li><li><p><span>支持教师/教练端的“逐帧对比”交互界面，便于口令式教学和动作精修。</span></p></li></ul><hr /><h3 id='案例-g武术散打战术与动作预测系统skeleton--rgb-多模态架构'><span>案例 G：武术·散打战术与动作预测系统（skeleton + RGB 多模态架构）</span></h3><p><strong><span>目标</span></strong><span>：面向比赛与训练的散打智能系统，完成帧级动作识别、段落/回合级战术解析、短时动作/意图预测与裁判判罚辅助。系统基于骨架（skeleton）提供精确运动学量化、RGB 提供接触/受力/裁判语义信息，两者互补以满足竞技场景对实时性、鲁棒性与可解释性的严格要求。最终输出包括动作-事件流、下一步动作概率分布、战术评分与裁判建议（例如有效击中/犯规提示）。</span></p><video src="videos/action_pred_000158.mov" controls=""></video><center>散打战术与动作系统的搂抱检测</center><h2 id='流程与技术亮点'><span>流程与技术亮点</span></h2><ul><li><p><strong><span>目标检测与稳健跟踪（ID persistence）</span></strong><span>：</span>
+<span>人体检测（person）+ 裁判/医护/裁判手势识别，结合 ReID + motion affinity 保证长回合中双方 ID 的稳定性，避免裁判/换人、遮挡导致的 ID 跳变，确保战术时序归属正确。</span></p></li><li><p><strong><span>2D→3D 相对重建（以躯干/骨盆尺度归一）</span></strong><span>：</span>
+<span>单目或多摄重建出相对尺度的三维关键点（骨架），并生成关节速度、角加速度、质心（COM）轨迹及近似冲量/位移指标，为 kinematic proxy（如打击瞬时位移、摔投冲量估计）提供输入。</span></p></li><li><p><strong><span>动作分段与技术栈识别（帧级→段落级）</span></strong><span>：</span>
+<span>基于帧级 skeleton features 与 RGB patch context，采用分层定位框架（ActionFormer / BMN 风格）实现以下细粒度动作识别：</span></p><ul><li><p><strong><span>抱摔类（Takedown / Throw）</span></strong><span>：抓握→牵引→翻转→落地四段分割与接触判定；</span></p></li><li><p><strong><span>出腿/腿击（Kick）</span></strong><span>：前踢、侧踢、旋转踢的起腿角度与接触窗检测；</span></p></li><li><p><strong><span>拳打/手击（Strike）</span></strong><span>：刺拳、摆拳、勾拳的出拳时序与命中判定；</span></p></li><li><p><strong><span>摔法（Sweep / Trip）</span></strong><span>：低位扫腿/绊倒动作的施力时窗与成功判定；</span></p></li><li><p><strong><span>摔抱结合/悬绷（Clinch &amp; Throw combos）</span></strong><span>：近身抱摔与转体投掷的复合段落识别；</span></p></li><li><p><strong><span>裁判判罚相关事件</span></strong><span>：命中头部/犯规抓掐/倒地停战/离场等。</span></p></li></ul></li><li><p><strong><span>skeleton + RGB 多模态融合</span></strong><span>：</span>
+<span>Skeleton 提供高精度几何与动力学特征（角度、速度、相对位置），RGB 补充接触细节（手套接触、面部表情、裁判手势、边线视觉证据）。采用 cross-attention 融合层或 late-fusion ensembling：短时内以 skeleton 为主、RGB 为辅助（接触 /受力证据）；长时序用于战术模式识别时两路并重。</span></p></li><li><p><strong><span>动作/意图短期预测</span></strong><span>：</span>
+<span>基于 ST-GCN/Temporal Transformer 的预测头输出下一 0.5–2.0 秒内的动作概率分布（predictive horizon 可配置），并给出置信区间与可决策阈值（例如在置信 &gt; 0.85 时触发裁判提示或训练实时提示）。</span></p></li><li><p><strong><span>战术序列化与策略分析</span></strong><span>：</span>
+<span>把动作流压缩为离散“行为代码”后，进行 n-gram / Markov / sequence mining 与 motif detection，识别常见连招、弱点触发条件与对手针对性战术（如“对方后退→左腿扫→反击连击”模式），生成可执行训练处方与对手剖析报告。</span></p></li><li><p><strong><span>裁判判罚与安全预警模块</span></strong><span>：</span>
+<span>通过 RGB 检测的接触热区 + skeleton 的相对速度/距离代理估算冲击强度，结合规则引擎（判罚规则库）输出“可能有效命中 / 可能犯规 / 可能危险摔落”的候选事件并标注证据帧，供裁判回放与人工判定。</span></p></li><li><p><strong><span>异常与伤害风险识别</span></strong><span>：</span>
+<span>利用自编码器或基于残差的异常评分，对比运动员常模（历史 skeleton 分布）检测异常动作模式（非惯常落地、关节过伸），并在高风险事件发生后自动生成康复/检查建议（例如可疑膝前交叉应复核）。</span></p></li></ul><hr /><h2 id='八数据合规与隐私保护'><span>八、数据合规与隐私保护</span></h2><ul><li><p><strong><span>隐私优先策略</span></strong><span>：优先采用“骨架+匿名ID”进行轨迹与动作分析；敏感影像可本地化存储、云端仅传输特征向量。</span></p></li><li><p><strong><span>医院合规</span></strong><span>：与医疗机构合作时支持PACS接入、病历关联时遵循当地隐私法规（如需要支持HIPAA/GDPR对接方案）。</span></p></li><li><p><strong><span>安全措施</span></strong><span>：TLS 通信、角色权限控制、审计日志与周期性安全评估。 </span></p></li></ul><hr /><h2 id='九团队与交付能力'><span>九、团队与交付能力</span></h2><ul><li><p><span>项目经理 ×1（交付与沟通）</span></p></li><li><p><span>算法工程师 ×2（姿态、时序、骨架模型）</span></p></li><li><p><span>后端/嵌入式工程师 ×1（推理优化、边缘部署）</span></p></li><li><p><span>前端/产品工程师 ×1（仪表盘、APP）</span></p></li><li><p><span>数据标注与QA ×2（含体育专业顾问/教练或康复专家）</span></p></li><li><p><span>运维/支持 ×1（上线后SLA维护） </span></p></li></ul><hr /><h2 id='十风险与缓解策略'><span>十、风险与缓解策略</span></h2><ul><li><p><strong><span>场景复杂导致性能下降</span></strong><span>：在PoC阶段覆盖主要干扰（遮挡、逆光、多人重叠）并制定降级策略（从全视觉降级到骨架+IMU融合）。</span></p></li><li><p><strong><span>数据量不足/标注质量问题</span></strong><span>：引入半自动标注工具与专家复核，采用少样本元学习减少样本需求。</span></p></li><li><p><strong><span>医院/学校数据合规问题</span></strong><span>：采用本地化处理与去标识化流程，并签署数据处理协议（DPA）。 </span></p></li></ul><p>&nbsp;</p><p>&nbsp;</p></div></div>
+</body>
+</html>
